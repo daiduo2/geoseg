@@ -7,6 +7,20 @@ be driven equally by napari mouse gestures and agent commands.
 
 from geoseg.modules.curve_editor.background import background_roles
 from geoseg.modules.curve_editor.commands import EditorCommands
+from geoseg.modules.curve_editor.crack_smoothing import (
+    SmoothedCrackGraph,
+    SmoothedSegment,
+    SmoothingConfig,
+    smooth_crack_boundary_graph,
+)
+from geoseg.modules.curve_editor.crack_boundary import (
+    OUTSIDE,
+    BoundarySegment,
+    CrackBoundaryGraph,
+    CrackEdge,
+    CrackVertex,
+    build_crack_boundary_graph,
+)
 from geoseg.modules.curve_editor.decisions import (
     BoundaryDecision,
     BoundaryDecisionResult,
@@ -72,6 +86,14 @@ __all__ = [
     "BoundaryDecision",
     "BoundaryDecisionResult",
     "BoundaryRefinementConfig",
+    "BoundarySegment",
+    "CrackBoundaryGraph",
+    "CrackEdge",
+    "CrackVertex",
+    "OUTSIDE",
+    "SmoothedCrackGraph",
+    "SmoothedSegment",
+    "SmoothingConfig",
     "ControlPoint",
     "ComponentMerge",
     "EditorCommands",
@@ -86,6 +108,7 @@ __all__ = [
     "background_roles",
     "boundary_mask",
     "boundary_union",
+    "build_crack_boundary_graph",
     "closed_boundary_union",
     "curve_background_role",
     "decide_boundaries",
@@ -118,6 +141,7 @@ __all__ = [
     "save_session",
     "save_shapes",
     "select_control_points",
+    "smooth_crack_boundary_graph",
     "self_intersects",
     "snap_closed_curve",
     "snap_region",
