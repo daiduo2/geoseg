@@ -7,6 +7,8 @@ import numpy as np
 from geoseg.modules.curve_editor.crack_boundary import build_crack_boundary_graph
 from geoseg.modules.curve_editor.crack_smoothing import (
     SmoothingConfig,
+    _self_intersects,
+    intersection_failures,
     smooth_crack_boundary_graph,
 )
 
@@ -78,3 +80,15 @@ def test_smoothing_is_deterministic():
         (item.segment.labels_pair, item.status, item.points.tolist())
         for item in second.segments
     ]
+
+
+def test_bowtie_polyline_is_rejected_as_self_intersection():
+    points = np.array([[0.0, 0.0], [2.0, 2.0], [0.0, 2.0], [2.0, 0.0]])
+    assert _self_intersects(points, closed=True)
+
+
+def test_smoothed_graphs_have_no_intersection_failures_on_simple_cases():
+    for labels in (_bands(), np.pad(np.ones((10, 10), dtype=np.int32), 5)):
+        graph = build_crack_boundary_graph(labels)
+        result = smooth_crack_boundary_graph(graph)
+        assert intersection_failures(result, graph) == set()

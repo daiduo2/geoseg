@@ -11,6 +11,7 @@ from geoseg.modules.curve_editor.crack_smoothing import (
     SmoothedCrackGraph,
     SmoothedSegment,
     SmoothingConfig,
+    intersection_failures,
     smooth_crack_boundary_graph,
 )
 from geoseg.modules.curve_editor.crack_boundary import (
@@ -141,6 +142,7 @@ __all__ = [
     "save_session",
     "save_shapes",
     "select_control_points",
+    "intersection_failures",
     "smooth_crack_boundary_graph",
     "self_intersects",
     "snap_closed_curve",

@@ -36,6 +36,7 @@ Status = Literal[
     "fallback_short",
     "fallback_branched",
     "fallback_constraint",
+    "fallback_intersection",
 ]
 
 
@@ -60,6 +61,7 @@ class SmoothedSegment:
     smoothing_used: float | None
     max_displacement: float
     area_change: float = 0.0
+    reason: str = ""
 
 
 @dataclass
@@ -74,6 +76,9 @@ class SmoothedCrackGraph:
             for item in self.segments
             if item.segment.labels_pair == pair
         ]
+
+    def intersection_failures(self) -> set[int]:
+        return intersection_failures(self, self.graph)
 
     def to_mask(self) -> np.ndarray:
         h, w = self.graph.shape
@@ -94,6 +99,8 @@ class SmoothedCrackGraph:
             range(len(self.graph.segments))
         ):
             problems.append("smoothed segments do not cover graph segments")
+        for segment_id in sorted(self.intersection_failures()):
+            problems.append(f"segment {segment_id}: self/cross intersection")
         for item in self.segments:
             segment = item.segment
             if len(item.points) < 2:
@@ -237,6 +244,116 @@ def _max_displacement(candidate: np.ndarray, exact: np.ndarray) -> float:
     return float(np.max(distances))
 
 
+def _polyline_segments(points: np.ndarray, closed: bool) -> list[tuple[np.ndarray, np.ndarray]]:
+    points = np.asarray(points, dtype=float)
+    if len(points) < 2:
+        return []
+    pairs = [(points[i], points[i + 1]) for i in range(len(points) - 1)]
+    if closed and len(points) > 2:
+        pairs.append((points[-1], points[0]))
+    return pairs
+
+
+def _segment_intersection(a, b, c, d) -> np.ndarray | None:
+    r = b - a
+    s = d - c
+    denominator = r[0] * s[1] - r[1] * s[0]
+    if abs(denominator) < 1e-12:
+        return None
+    qp = c - a
+    t = (qp[0] * s[1] - qp[1] * s[0]) / denominator
+    u = (qp[0] * r[1] - qp[1] * r[0]) / denominator
+    if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= u <= 1 + 1e-9:
+        return a + t * r
+    return None
+
+
+def _bbox(a: np.ndarray, b: np.ndarray) -> tuple[float, float, float, float]:
+    return min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])
+
+
+def _bbox_overlap(first, second) -> bool:
+    return not (
+        first[2] < second[0]
+        or second[2] < first[0]
+        or first[3] < second[1]
+        or second[3] < first[1]
+    )
+
+
+def _self_intersects(points: np.ndarray, closed: bool) -> bool:
+    segments = _polyline_segments(points, closed)
+    boxes = [_bbox(a, b) for a, b in segments]
+    n = len(segments)
+    for i in range(n):
+        for j in range(i + 2, n):
+            if closed and i == 0 and j == n - 1:
+                continue
+            if not _bbox_overlap(boxes[i], boxes[j]):
+                continue
+            if _segment_intersection(*segments[i], *segments[j]) is not None:
+                return True
+    return False
+
+
+def _near_any(point: np.ndarray, coordinates: list[np.ndarray], tolerance: float = 1.5) -> bool:
+    return any(float(np.linalg.norm(point - coordinate)) <= tolerance for coordinate in coordinates)
+
+
+def intersection_failures(
+    smoothed: SmoothedCrackGraph,
+    graph: CrackBoundaryGraph,
+) -> set[int]:
+    """Return segment IDs that self-intersect or cross a non-adjacent segment.
+
+    Intersections at a graph vertex shared by the two segments are expected
+    (a junction) and are ignored.  Everything else is a geometry failure.
+    """
+    failures: set[int] = set()
+    for item in smoothed.segments:
+        if _self_intersects(item.points, item.segment.closed):
+            failures.add(item.segment.id)
+
+    items = smoothed.segments
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            points_a = _polyline_segments(items[i].points, items[i].segment.closed)
+            points_b = _polyline_segments(items[j].points, items[j].segment.closed)
+            shared_ids = {
+                vertex_id
+                for vertex_id in (
+                    items[i].segment.start_vertex,
+                    items[i].segment.end_vertex,
+                )
+                if vertex_id is not None
+                and vertex_id in {
+                    items[j].segment.start_vertex,
+                    items[j].segment.end_vertex,
+                }
+            }
+            shared = [
+                np.array([graph.vertices[vertex_id].x, graph.vertices[vertex_id].y], dtype=float)
+                for vertex_id in shared_ids
+            ]
+            boxes_a = [_bbox(a, b) for a, b in points_a]
+            boxes_b = [_bbox(a, b) for a, b in points_b]
+            crossed = False
+            for k, (a, b) in enumerate(points_a):
+                for m, (c, d) in enumerate(points_b):
+                    if not _bbox_overlap(boxes_a[k], boxes_b[m]):
+                        continue
+                    point = _segment_intersection(a, b, c, d)
+                    if point is not None and not _near_any(point, shared):
+                        crossed = True
+                        break
+                if crossed:
+                    break
+            if crossed:
+                failures.add(items[i].segment.id)
+                failures.add(items[j].segment.id)
+    return failures
+
+
 def _fit_segment(segment: BoundarySegment, cfg: SmoothingConfig) -> SmoothedSegment:
     if segment.kind == "domain_edge":
         return SmoothedSegment(
@@ -302,12 +419,46 @@ def smooth_crack_boundary_graph(
     graph: CrackBoundaryGraph,
     config: SmoothingConfig | None = None,
 ) -> SmoothedCrackGraph:
-    """Smooth every interface segment; keep domain edges and failed fits exact."""
+    """Smooth every interface segment; keep domain edges and failed fits exact.
+
+    After the per-segment corridor/area checks, all smoothed segments are
+    checked for self-intersections and cross-intersections.  A failing
+    interface segment is returned to its exact crack polyline; domain edges are
+    never changed.
+    """
     config = config or SmoothingConfig()
-    return SmoothedCrackGraph(
+    result = SmoothedCrackGraph(
         graph=graph,
         segments=[_fit_segment(segment, config) for segment in graph.segments],
     )
+    for _ in range(2):
+        failures = intersection_failures(result, graph)
+        if not failures:
+            break
+        for index, item in enumerate(result.segments):
+            if item.segment.id in failures and item.segment.kind != "domain_edge":
+                result.segments[index] = SmoothedSegment(
+                    segment=item.segment,
+                    points=item.segment.vertices.copy(),
+                    status="fallback_intersection",
+                    smoothing_used=item.smoothing_used,
+                    max_displacement=0.0,
+                    area_change=0.0,
+                    reason="self/cross intersection after smoothing",
+                )
+    if intersection_failures(result, graph):
+        for index, item in enumerate(result.segments):
+            if item.segment.kind != "domain_edge":
+                result.segments[index] = SmoothedSegment(
+                    segment=item.segment,
+                    points=item.segment.vertices.copy(),
+                    status="fallback_intersection",
+                    smoothing_used=item.smoothing_used,
+                    max_displacement=0.0,
+                    area_change=0.0,
+                    reason="intersections remain after fallback",
+                )
+    return result
 
 
 __all__ = [
@@ -315,5 +466,6 @@ __all__ = [
     "SmoothedCrackGraph",
     "SmoothedSegment",
     "Status",
+    "intersection_failures",
     "smooth_crack_boundary_graph",
 ]
