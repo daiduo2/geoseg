@@ -136,6 +136,39 @@ User: 1,2,4 接受；3 修改：底层应分两层；5 跳过
 Agent: [exports 1,2,4; re-segments 3; skips 5]
 ```
 
+## Examples
+
+Each panel is shown as **source (with data-domain bbox) | recoloured labels | closed crack boundary**. Only the final boundary is shown; the boundary is the exact label-pair crack network plus the data-domain rectangle, not a smoothed curve.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/newimage_p0.png" width="100%" alt="newimage_p0: source, labels, closed boundary"/>
+      <br/><sub><b>newimage_p0</b> — layered; frame removed by the data bbox</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/paper22_fig5a.png" width="100%" alt="paper22_fig5a: source, labels, closed boundary"/>
+      <br/><sub><b>paper22_fig5a</b> — density units and thin layers</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/paper22_fig6.png" width="100%" alt="paper22_fig6: source, labels, closed boundary"/>
+      <br/><sub><b>paper22_fig6</b> — boundary-driven cross-section</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/ph01_page8_panel3.png" width="100%" alt="ph01: source, labels, closed boundary"/>
+      <br/><sub><b>ph01 page8 panel3</b> — axis removed by the data bbox; under-segmented source labels shown honestly</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/assets/boundary_comparison/schematic_panel2.png" width="70%" alt="schematic panel2: source, labels, closed boundary"/>
+      <br/><sub><b>3D schematic panel2</b> — thin structures preserved by crack edges</sub>
+    </td>
+  </tr>
+</table>
+
 ## PDF ingestion (optional)
 
 Published models are usually embedded in papers, not released as raw data tables. geoseg provides two ingestion layers:

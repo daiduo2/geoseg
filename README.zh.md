@@ -136,6 +136,39 @@ User: 1,2,4 接受；3 修改：底层应分两层；5 跳过
 Agent: [导出 1,2,4；重分割 3；跳过 5]
 ```
 
+## 示例
+
+每个 panel 的对比图统一为 **source（原图 + 数据域 bbox） | mask（重着色 labels） | closed crack boundary（闭合边界）**。只展示最终边界；边界是 label pair 的 crack 网络加数据域外矩形，不是平滑曲线。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/newimage_p0.png" width="100%" alt="newimage_p0：原图、mask、闭合边界"/>
+      <br/><sub><b>newimage_p0</b> — 分层；bbox 去掉外框</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/paper22_fig5a.png" width="100%" alt="paper22_fig5a：原图、mask、闭合边界"/>
+      <br/><sub><b>paper22_fig5a</b> — 密度分区与薄层</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/paper22_fig6.png" width="100%" alt="paper22_fig6：原图、mask、闭合边界"/>
+      <br/><sub><b>paper22_fig6</b> — boundary-driven 剖面</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/boundary_comparison/ph01_page8_panel3.png" width="100%" alt="ph01：原图、mask、闭合边界"/>
+      <br/><sub><b>ph01 page8 panel3</b> — bbox 去掉坐标轴；labels 缺层如实展示</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/assets/boundary_comparison/schematic_panel2.png" width="70%" alt="schematic panel2：原图、mask、闭合边界"/>
+      <br/><sub><b>3D schematic panel2</b> — crack 边界保留细结构</sub>
+    </td>
+  </tr>
+</table>
+
 ## PDF 抽取（可选）
 
 已发表的速度模型通常嵌在论文里，而不是以原始数据表的形式给出。geoseg 提供两层 PDF 抽取：
