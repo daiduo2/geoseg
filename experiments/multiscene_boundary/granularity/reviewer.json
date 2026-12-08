@@ -1,0 +1,496 @@
+{
+  "stage": "最终匿名视觉意见已锁定",
+  "input_root": "experiments/multiscene_boundary/runs/denoised_02/inputs",
+  "input_files_per_scene": ["denoised.png", "repair_mask.png"],
+  "coordinate_system": "降噪图原始像素，原点在左上，x 向右，y 向下。bbox 为 [x0,y0,x1,y1]，不含右、下端点。",
+  "window_classes": {
+    "transition": "观察可沿走向追踪的色带过渡。核对最终线条有无切弯、跳到邻带或在同一过渡内多出平行线。宽渐变只约束过渡范围，不指定唯一像素线。",
+    "smooth": "观察相对平缓的背景。逐条查看新增短弧、孤岛或闭环，追查降噪图在相同位置是否有可连续追踪的转折。孤立色阶本身不足以确认独立结构。",
+    "repair": "观察白色修补痕迹及其两侧。先从掩膜外沿可见色带向内追踪，再检查最终轮廓是否只贴着白斑、字形或斜线。两侧走向不能唯一衔接时，保留人工复核。"
+  },
+  "scenes": {
+    "P1": {
+      "directory": "newimage_p1",
+      "size_wh": [675, 174],
+      "windows": {
+        "transition": {"bbox": [60, 12, 180, 69], "landmark": "左上方，浅绿经青色过渡到深蓝带上缘。"},
+        "smooth": {"bbox": [498, 76, 594, 110], "landmark": "右半部浅青色带内部，远离中央两条修补痕。"},
+        "repair": {"bbox": [195, 80, 320, 146], "landmark": "中央偏左下方，弯曲白线与斜向白点在蓝色区交会。"}
+      }
+    },
+    "P0": {
+      "directory": "newimage_p0",
+      "size_wh": [476, 175],
+      "windows": {
+        "transition": {"bbox": [19, 12, 115, 68], "landmark": "左上方，青色带下方可横向追踪的深蓝带上缘。"},
+        "smooth": {"bbox": [371, 64, 455, 102], "landmark": "右侧浅青色区，在下方蓝色隆起的右上方。"},
+        "repair": {"bbox": [114, 70, 239, 155], "landmark": "中左部密集白斑区，浅青色舌状带的左端出现块状色差。"}
+      }
+    },
+    "P2": {
+      "directory": "newimage_p2",
+      "size_wh": [845, 175],
+      "windows": {
+        "transition": {"bbox": [150, 75, 221, 147], "landmark": "左侧深蓝带下缘，浅蓝色向上凸起，可核对左翼和弯顶。"},
+        "smooth": {"bbox": [625, 80, 732, 121], "landmark": "右侧青色宽带内部，位于顶部暖色带与右下蓝带之间。"},
+        "repair": {"bbox": [377, 75, 530, 159], "landmark": "中部深蓝带右端，斜向修补线和白斑穿过蓝青过渡。"}
+      }
+    }
+  },
+  "final_read_protocol": {
+    "trigger": "收到最终图就绪通知后，对每幅最终图先读全幅，再按上述固定窗口对照同场景两张输入图。形成并记录意见前不读指标、得分或排序。",
+    "counting": "逐图分别报额外结构、碎片和需人工复核位置的数量区间 [确定数, 确定数加存疑数]。连贯但缺乏底图支持的分支、闭环或重复边界记额外结构。短小离散、缺乏可追踪延续的残片记碎片。同一条在相邻窗口重复出现只计一次。同处多个残片只需一次人工判读时，复核位置计一处。记录位置和上下限差异的理由。",
+    "add_point": "逐图逐窗标是、否或待人工确认。底图有可定位的转折或中断，且候选点列未表达该处时，标是并给原图坐标及理由。线形已跟随可辨走向或只见无依据的碎线时标否。修补遮挡或点列不可辨、无法判断时标待人工确认并说明缺少的证据。",
+    "counterexample": "固定窗外的明显问题单列坐标并纳入全幅判断，保留原窗口。遇到与主结论相反的可见实例，指出场景、位置、现象和它限制的结论。"
+  },
+  "final_assessments": {
+    "scope": "审阅六张指定 PNG、同场景登记的 denoised.png 与 repair_mask.png。两组按画面行码 A–E / F–H、X1、X2 引用。未读取 display_key、metrics 或其他算法输出。正式推荐针对从单张图提取概念模型主边界。",
+    "readout": "每幅拼图单独选首选和可用备选。各行数量是当前渲染分辨率下，全幅可辨的人工区间 [确定, 含存疑]，不是原始矢量对象总数。连续线穿越多个窗只计一次；图框裁断的正常线端不计碎片。渐变中的平行线只有在被解释为额外独立界面时才构成问题。白色掩膜只表明该处做过修补。",
+    "uncertainty": "额外结构区间的宽度主要来自宽渐变中难区分的相邻内圈。碎片区间的宽度主要来自缩图后仅一至数像素的白痕，可能是极小闭环或与主线相连。复核区间直接由必查与存疑位置数给出。图中未单独绘制控制点，补点判断仅在轮廓确有可定位的缺口或切弯时成立。",
+    "point_codes": {
+      "N": "否。该窗未见可定位且需要加点的线形缺口。",
+      "U": "待人工确认。修补遮挡使独立边界或接续方式不唯一，暂缓加点。"
+    },
+    "site_meaning": "T、S、R 逐一引用该场景已登记的 transition、smooth、repair 窗。其他位置列在 outside_sites，xy 为原图近似中心像素。各行 windows 按 T、S、R 顺序说明；point 同序。复核位置包括线条过密、漏层、碎片和归属不清，复核本身不等于建议补点。",
+    "scenes": {
+      "P1": {
+        "outside_sites": {
+          "L": {
+            "xy": [70, 134],
+            "observed": "左下深蓝小叶及其内圈，局部与字形掩膜相邻。"
+          },
+          "M": {
+            "xy": [201, 69],
+            "observed": "上部深蓝叶内圈及西侧细长带。"
+          },
+          "K": {
+            "xy": [325, 142],
+            "observed": "下部深蓝叶内成簇白痕，邻近第二组字形掩膜。"
+          }
+        },
+        "sheets": {
+          "uniform": {
+            "file": "newimage_p1_uniform.png",
+            "preferred": "D",
+            "alternates": ["E"],
+            "reason": "D 同时保留左上、左下和下部深蓝叶的轮廓。E 可作粗略概览，左下叶只剩一个小核心。",
+            "candidates": {
+              "A": {
+                "verdict": "不推荐",
+                "why": "上部叶多重内圈，下部叶内散落白痕。",
+                "extra_structures": [4, 10],
+                "fragments": [8, 19],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["渐变内多行密线", "数条跨窗等色线，未见可信分支", "短回钩和孤圈"],
+                "point": ["N", "N", "U"]
+              },
+              "B": {
+                "verdict": "不推荐",
+                "why": "只留主斜界和左下小片，上部、左下深蓝叶均并入大区。",
+                "extra_structures": [0, 1],
+                "fragments": [1, 3],
+                "review_sites": [3, 4],
+                "must_review": ["R", "L", "M"],
+                "possible_review": ["K"],
+                "windows": ["上缘仍随宽过渡", "无局部线", "只余一点白痕，两侧缺少可对应边界"],
+                "point": ["N", "N", "U"]
+              },
+              "C": {
+                "verdict": "不推荐",
+                "why": "三个叶部都出现套圈；中部斜向修补带和下方白痕最密。",
+                "extra_structures": [9, 21],
+                "fragments": [15, 35],
+                "review_sites": [5, 6],
+                "must_review": ["T", "R", "K", "L", "M"],
+                "possible_review": ["S"],
+                "windows": ["多重阶梯和内圈", "多条平行线", "密集短线互相靠近"],
+                "point": ["N", "N", "U"]
+              },
+              "D": {
+                "verdict": "首选",
+                "why": "三个主叶可辨，左上叶轮廓连续；下部叶心仍有多个小白痕。",
+                "extra_structures": [0, 3],
+                "fragments": [3, 8],
+                "review_sites": [2, 3],
+                "must_review": ["R", "K"],
+                "possible_review": ["M"],
+                "windows": ["上缘连续", "缓坡线穿窗", "中央有零星折钩"],
+                "point": ["N", "N", "U"]
+              },
+              "E": {
+                "verdict": "备选",
+                "why": "上部和下部叶形可辨，左下叶只勾出小核心。",
+                "extra_structures": [0, 1],
+                "fragments": [1, 4],
+                "review_sites": [2, 3],
+                "must_review": ["R", "L"],
+                "possible_review": ["K"],
+                "windows": ["主过渡保留", "单条缓线", "大部留白，边角有短痕"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          },
+          "optimized": {
+            "file": "newimage_p1_optimized.png",
+            "preferred": "F",
+            "alternates": ["G"],
+            "reason": "F 保留上述三个大形状，中央接合附近及下部叶内的白痕少于 G。G 可作边缘核对，X1/X2 的中央密线较难逐条解释。",
+            "candidates": {
+              "F": {
+                "verdict": "首选",
+                "why": "主叶均保留，下部叶内仍有小闭圈及点状残迹。",
+                "extra_structures": [0, 2],
+                "fragments": [1, 5],
+                "review_sites": [2, 3],
+                "must_review": ["R", "K"],
+                "possible_review": ["M"],
+                "windows": ["上缘连续", "单条缓线", "大弯可追，交会靠掩膜"],
+                "point": ["N", "N", "U"]
+              },
+              "G": {
+                "verdict": "备选",
+                "why": "大形状与 F 接近，中央折线及下部叶心细痕略多。",
+                "extra_structures": [0, 3],
+                "fragments": [3, 8],
+                "review_sites": [2, 3],
+                "must_review": ["R", "K"],
+                "possible_review": ["M"],
+                "windows": ["上缘连续", "缓坡线穿窗", "折钩及点状痕"],
+                "point": ["N", "N", "U"]
+              },
+              "H": {
+                "verdict": "不推荐",
+                "why": "叶心多层内圈、中央短弧和下部成簇小环同时出现。",
+                "extra_structures": [3, 8],
+                "fragments": [5, 13],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["上缘重复", "多条缓线", "中间有回折"],
+                "point": ["N", "N", "U"]
+              },
+              "X1": {
+                "verdict": "不推荐",
+                "why": "左侧两叶之间出现小孤环；修补交会和斜坡两侧同向线密。",
+                "extra_structures": [3, 9],
+                "fragments": [3, 10],
+                "review_sites": [2, 5],
+                "must_review": ["T", "R"],
+                "possible_review": ["M", "K", "L"],
+                "windows": ["密集平行线", "较少缓线", "交会两侧多条近邻线"],
+                "point": ["N", "N", "U"]
+              },
+              "X2": {
+                "verdict": "不推荐",
+                "why": "同样出现左侧小孤环与中央密线；未见足以改变取舍的差别。",
+                "extra_structures": [3, 9],
+                "fragments": [3, 10],
+                "review_sites": [2, 5],
+                "must_review": ["T", "R"],
+                "possible_review": ["M", "K", "L"],
+                "windows": ["密集平行线", "较少缓线", "交会两侧多条近邻线"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          }
+        },
+        "across_sheets": "首选 F，D 与 G 可作近邻备选；优先保留左下蓝叶外缘。E 仅作较粗概览。"
+      },
+      "P0": {
+        "outside_sites": {
+          "L": {
+            "xy": [85, 139],
+            "observed": "左下深蓝圆叶及其小白痕。"
+          },
+          "K": {
+            "xy": [153, 162],
+            "observed": "R 窗下边以外、底边附近的碎斑带。"
+          },
+          "M": {
+            "xy": [298, 144],
+            "observed": "下部蓝色隆起内部的小环或短痕。"
+          }
+        },
+        "sheets": {
+          "uniform": {
+            "file": "newimage_p0_uniform.png",
+            "preferred": "E",
+            "alternates": ["D"],
+            "reason": "E 保留上部蓝舌、中央折返和下部隆起，修补处独立小圈较少；需呈现左下蓝叶外缘时，D 是有代价的备选。",
+            "candidates": {
+              "A": {
+                "verdict": "不推荐",
+                "why": "平缓区有孤环，舌端与左下暗区叠加多条短线和小圈。",
+                "extra_structures": [4, 10],
+                "fragments": [9, 21],
+                "review_sites": [4, 6],
+                "must_review": ["S", "R", "L", "K"],
+                "possible_review": ["T", "M"],
+                "windows": ["深蓝核多重包围", "孤环及邻近细点", "舌端小圈叠在白斑附近"],
+                "point": ["N", "N", "U"]
+              },
+              "B": {
+                "verdict": "不推荐",
+                "why": "中央舌形的大转折仍在，但上部暗核和左下蓝叶缺少各自外形。",
+                "extra_structures": [0, 1],
+                "fragments": [1, 4],
+                "review_sites": [2, 3],
+                "must_review": ["R", "L"],
+                "possible_review": ["T"],
+                "windows": ["仅一条主上缘", "留白", "仅勾出舌端大折返"],
+                "point": ["N", "N", "U"]
+              },
+              "C": {
+                "verdict": "不推荐",
+                "why": "上缘、右侧浅青场和左下暗区都被切细，修补处尤密。",
+                "extra_structures": [9, 22],
+                "fragments": [16, 38],
+                "review_sites": [5, 6],
+                "must_review": ["T", "S", "R", "L", "K"],
+                "possible_review": ["M"],
+                "windows": ["多重套圈和阶梯", "多个弧段和点", "白斑上成串内圈"],
+                "point": ["N", "N", "U"]
+              },
+              "D": {
+                "verdict": "备选",
+                "why": "主体与左下暗区均保留，舌端多了亮色小岛，底边还有碎点。",
+                "extra_structures": [1, 4],
+                "fragments": [4, 11],
+                "review_sites": [2, 4],
+                "must_review": ["R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["暗核成圈，外缘可追", "留白", "块状亮部被围出小圈"],
+                "point": ["N", "N", "U"]
+              },
+              "E": {
+                "verdict": "首选",
+                "why": "中央舌形及下部隆起可追，右侧留白。左下叶内部只剩点状痕，外缘表达较弱。",
+                "extra_structures": [0, 2],
+                "fragments": [1, 5],
+                "review_sites": [1, 3],
+                "must_review": ["R"],
+                "possible_review": ["L", "K"],
+                "windows": ["保留上部暗核", "留白", "舌端外轮廓在，小圈较少"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          },
+          "optimized": {
+            "file": "newimage_p0_optimized.png",
+            "preferred": "F",
+            "alternates": ["G"],
+            "reason": "F 保留左下蓝叶外缘及中央舌形，右侧平缓区干净。G 与其大体相同，底边碎痕更显眼。",
+            "candidates": {
+              "F": {
+                "verdict": "首选",
+                "why": "上部暗核、左下蓝叶和下部隆起可辨。舌端两枚亮色小岛与块状修补相邻。",
+                "extra_structures": [1, 3],
+                "fragments": [2, 7],
+                "review_sites": [1, 4],
+                "must_review": ["R"],
+                "possible_review": ["K", "L", "M"],
+                "windows": ["上缘连贯，暗核有一圈", "留白", "舌端亮斑、小圈待核"],
+                "point": ["N", "N", "U"]
+              },
+              "G": {
+                "verdict": "备选",
+                "why": "像 F 一样保留左下叶，底边碎痕和舌端附近的点更明显。",
+                "extra_structures": [1, 4],
+                "fragments": [4, 11],
+                "review_sites": [2, 4],
+                "must_review": ["R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["主过渡连贯", "留白", "亮点成圈且有短痕"],
+                "point": ["N", "N", "U"]
+              },
+              "H": {
+                "verdict": "不推荐",
+                "why": "右侧浅青处有孤环，左下和底边出现多枚小圈。",
+                "extra_structures": [3, 8],
+                "fragments": [5, 14],
+                "review_sites": [3, 6],
+                "must_review": ["S", "R", "K"],
+                "possible_review": ["T", "L", "M"],
+                "windows": ["蓝核外多圈", "出现独立弧环", "舌端内圈较多"],
+                "point": ["N", "N", "U"]
+              },
+              "X1": {
+                "verdict": "不推荐",
+                "why": "右侧平缓窗干净，但舌端内圈和下部蓝带上缘出现多重贴线。",
+                "extra_structures": [3, 8],
+                "fragments": [3, 10],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["蓝核周围线挤在一起", "留白", "亮斑周围多层闭线"],
+                "point": ["N", "N", "U"]
+              },
+              "X2": {
+                "verdict": "不推荐",
+                "why": "右侧平缓窗同样干净；舌端和上下蓝带边缘的密线仍需解释。",
+                "extra_structures": [3, 8],
+                "fragments": [3, 10],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "K"],
+                "possible_review": ["L", "M"],
+                "windows": ["蓝核周围线挤在一起", "留白", "亮斑周围多层闭线"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          }
+        },
+        "across_sheets": "首选 F；若只需中央舌形和上下主带，E 也可选。D/G 需要多检查底边和舌端内圈。"
+      },
+      "P2": {
+        "outside_sites": {
+          "J": {
+            "xy": [553, 70],
+            "observed": "R 窗右上以外，浅青背景中的短蓝舌。"
+          },
+          "L": {
+            "xy": [299, 56],
+            "observed": "上部蓝带内部的暗核。"
+          },
+          "K": {
+            "xy": [804, 154],
+            "observed": "右下蓝带的边缘与内斑。"
+          }
+        },
+        "sheets": {
+          "uniform": {
+            "file": "newimage_p2_uniform.png",
+            "preferred": "E",
+            "alternates": ["D"],
+            "reason": "E 同时保留蓝带、浅蓝凸起与下游转向，中央内圈最少。D 让右侧短蓝舌更清楚，但修补区增加嵌套线。",
+            "candidates": {
+              "A": {
+                "verdict": "不推荐",
+                "why": "修补区蓝带被多层短圈包围；凸起内部和右侧平缓区也被切细。",
+                "extra_structures": [5, 12],
+                "fragments": [7, 18],
+                "review_sites": [3, 6],
+                "must_review": ["T", "S", "R"],
+                "possible_review": ["J", "L", "K"],
+                "windows": ["弯顶内外多圈", "回折、小孤圈", "蓝带内多层锯齿线"],
+                "point": ["N", "N", "U"]
+              },
+              "B": {
+                "verdict": "不推荐",
+                "why": "凸起顶完整，但长蓝带内部和右侧短蓝舌的大部分轮廓被合并。",
+                "extra_structures": [0, 1],
+                "fragments": [1, 3],
+                "review_sites": [2, 3],
+                "must_review": ["R", "J"],
+                "possible_review": ["L"],
+                "windows": ["顶和左翼连续", "留白", "单条边从混色区穿过"],
+                "point": ["N", "N", "U"]
+              },
+              "C": {
+                "verdict": "不推荐",
+                "why": "中央密斑、凸起套圈、右侧平缓带多道折线同时出现。",
+                "extra_structures": [10, 24],
+                "fragments": [16, 38],
+                "review_sites": [5, 6],
+                "must_review": ["T", "S", "R", "J", "L"],
+                "possible_review": ["K"],
+                "windows": ["弯顶内多层闭线", "密线与小环", "短弧和锯齿挤在一起"],
+                "point": ["N", "N", "U"]
+              },
+              "D": {
+                "verdict": "备选",
+                "why": "右侧短蓝舌能追踪，中央深蓝内圈随修补痕起伏，凸起内部有小环。",
+                "extra_structures": [1, 5],
+                "fragments": [3, 10],
+                "review_sites": [1, 4],
+                "must_review": ["R"],
+                "possible_review": ["T", "J", "L"],
+                "windows": ["顶仍连贯，内有小环", "少量缓线", "有锯齿内圈与短端"],
+                "point": ["N", "N", "U"]
+              },
+              "E": {
+                "verdict": "首选",
+                "why": "主蓝带和弯顶都连续。右侧短蓝舌较弱，中央修补边缘仍有短痕。",
+                "extra_structures": [0, 2],
+                "fragments": [1, 5],
+                "review_sites": [1, 2],
+                "must_review": ["R"],
+                "possible_review": ["J"],
+                "windows": ["左翼到顶连续", "单条缓线", "保留大走向，局部仍有短钩"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          },
+          "optimized": {
+            "file": "newimage_p2_optimized.png",
+            "preferred": "F",
+            "alternates": ["G"],
+            "reason": "F 已勾出弯顶和右侧短蓝舌，中央仍有可疑锯齿内圈。G 的主形相似，凸起内的小环和中央碎点更显眼。",
+            "candidates": {
+              "F": {
+                "verdict": "首选",
+                "why": "蓝带、弯顶及右侧短蓝舌均可辨；中央深蓝多一个归属不清的锯齿内圈。",
+                "extra_structures": [1, 4],
+                "fragments": [2, 7],
+                "review_sites": [1, 3],
+                "must_review": ["R"],
+                "possible_review": ["T", "J"],
+                "windows": ["主弯连续，内部有很小的圈", "单条缓线", "锯齿内圈与修补相邻"],
+                "point": ["N", "N", "U"]
+              },
+              "G": {
+                "verdict": "备选",
+                "why": "与 F 的主线相近，凸起内小环及中央白痕更显眼。",
+                "extra_structures": [1, 5],
+                "fragments": [3, 10],
+                "review_sites": [1, 4],
+                "must_review": ["R"],
+                "possible_review": ["T", "J", "L"],
+                "windows": ["主弯连续，细小内环", "单条缓线", "锯齿内圈和点状痕"],
+                "point": ["N", "N", "U"]
+              },
+              "H": {
+                "verdict": "不推荐",
+                "why": "浅蓝凸起有多条平行边，平缓区出现小环，中央另有内圈。",
+                "extra_structures": [4, 10],
+                "fragments": [4, 13],
+                "review_sites": [3, 5],
+                "must_review": ["T", "S", "R"],
+                "possible_review": ["J", "L"],
+                "windows": ["左翼与顶有多层线", "小环及折线", "中央多重内圈"],
+                "point": ["N", "N", "U"]
+              },
+              "X1": {
+                "verdict": "不推荐",
+                "why": "浅蓝凸起内新增套圈，中央交会与右侧短蓝舌的线条成束。",
+                "extra_structures": [4, 10],
+                "fragments": [3, 10],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "J"],
+                "possible_review": ["S", "L"],
+                "windows": ["弯顶已有，内部再套多圈", "穿窗缓线和局部短痕", "蓝带末端多条贴线"],
+                "point": ["N", "N", "U"]
+              },
+              "X2": {
+                "verdict": "不推荐",
+                "why": "凸起与中央交会呈同样的套圈、贴线；固定窗不足以和 X1 稳定区分。",
+                "extra_structures": [4, 10],
+                "fragments": [3, 10],
+                "review_sites": [3, 5],
+                "must_review": ["T", "R", "J"],
+                "possible_review": ["S", "L"],
+                "windows": ["弯顶已有，内部再套多圈", "穿窗缓线和局部短痕", "蓝带末端多条贴线"],
+                "point": ["N", "N", "U"]
+              }
+            }
+          }
+        },
+        "across_sheets": "主带模型首选 E；需要标出右侧短蓝舌时选 F，并人工判断中央内圈。D/G 保留作局部对读。"
+      }
+    },
+    "challenge": ["P0 的 H 在 S 窗画出明显的小环，而 X1/X2 在同一窗更干净；X1/X2 在 R 窗和主带两侧仍增加成组轮廓。单看一个干净窗口会改变排序。", "P2 的 E 已沿浅蓝凸起左翼越过弯顶。X1/X2 在同处添加多圈线，局部线条增加没有揭示新的可定位转折。P2 更细的内边界尤其依赖对中央修补区的人工解释。", "D 与 G 在三图的主体轮廓相近，X1 与 X2 的局部差别在所给尺度不足以稳定排序。没有一个匿名代码在三图中都独占优势。"],
+    "image_root": "experiments/multiscene_boundary/runs/granularity_lab/v1",
+    "status": "匿名意见已锁定，未解码"
+  }
+}

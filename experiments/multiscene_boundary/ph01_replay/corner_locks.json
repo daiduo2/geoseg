@@ -1,0 +1,9 @@
+{
+  "coordinates": "pixel grid of the 229 by 332 denoised ph01 crop",
+  "patches": [
+    {"id":"W4","scan_window":"W14","segment":116,"anchors":[[73,170],[77,182]],"box":[65,150,91,194]},
+    {"id":"棕舌上端","scan_window":"W15","segment":119,"anchors":[[102,186]],"box":[87,173,116,203]},
+    {"id":"棕舌下折","scan_window":"W15","segment":119,"anchors":[[80,221]],"box":[65,206,96,233]}
+  ],
+  "w4_cuts": [[73,169],[77,180]]
+}

@@ -1,0 +1,75 @@
+{
+  "case": "paper23_fault_guided",
+  "labels_sha256": "127a09bb53b5922c9848462f65a1b19b549423f83293b8e4d40c7fbb976ebc26",
+  "denoised_sha256": "e68467ffd5cf9aaceb968fd95204db8afde3dfa3d97a1d88a889cb68b0ce5f84",
+  "shape": [
+    2057,
+    690
+  ],
+  "interfaces": 43,
+  "fit": {
+    "ok": 41,
+    "fallback_short": 2
+  },
+  "marks": [
+    {
+      "id": "Q3",
+      "xy": [
+        1720,
+        286
+      ],
+      "original_xy": [
+        1720,
+        286
+      ],
+      "action": "inspect_input",
+      "segments": [
+        31
+      ],
+      "note": "虚线间隙出现轮廓波动，先确认解释线经过笔画中心还是边缘。",
+      "box": [
+        1682,
+        261,
+        1759,
+        312
+      ]
+    },
+    {
+      "id": "Q4",
+      "xy": [
+        620,
+        526
+      ],
+      "original_xy": [
+        620,
+        526
+      ],
+      "action": "inspect_input",
+      "segments": [
+        45
+      ],
+      "note": "同一断层的另一版裁图也在两段红线之间补出了长斜界。两版共有此先验。",
+      "box": [
+        584,
+        502,
+        657,
+        551
+      ]
+    }
+  ],
+  "junctions": 27,
+  "max_junction_drift": 0.0,
+  "source": "clean RGB watershed with historical structural cores; 3 px erosion",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

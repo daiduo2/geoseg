@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连续剖面 · 色带保真复核</title>
+<style>
+*{box-sizing:border-box}body{margin:30px auto;max-width:1000px;padding:0 18px;font:16px/1.55 system-ui,sans-serif;color:#213e48;background:#fbfcfa}h1{margin:0;font-size:28px}h2{font-size:19px;margin:18px 0 3px}p{max-width:80ch}button,select{font:inherit;padding:.3em .6em}nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}button[aria-pressed=true]{background:#195e65;color:white}img{width:100%;display:block}small{color:#4c6267}article{margin:12px 0 22px}
+</style>
+<h1>连续剖面的色带保真复核</h1>
+<p>对照同一张降噪底图，查看整片填色时消失的深浅变化。下方各行共用视图和残差色标。</p>
+<nav><label>剖面 <select id="panel"><option value="p0">P0</option><option value="p1">P1</option><option value="p2">P2</option></select></label><span id="modes"></span></nav>
+<h2>降噪底图</h2><img id="source" alt="降噪底图"><p id="note"></p><small id="unit"></small><section id="rows"></section>
+<h2>从 16 档开始，实际改动了哪里？</h2><p>亮区为审阅后选中的完整色块，暗区的标签、颜色逐像素冻结。黄框是本轮保护的修补窗口。窗口外也存在插值像素。</p><img id="mask" alt="局部细化范围及保护区">
+<h2>从 32 档开始，哪些区域合回了 16 档？</h2><p>亮区为含有细碎内圈的连通区域，合回其原 16 档代表色。暗区保留 32 档的全部细节。P0 合回范围也覆盖下部较宽蓝带，仍需核对是否过粗；P1 下部仍有细碎内圈；P2 的合回集中在中央深蓝体，左下弯顶仍保有多级明暗。</p><img id="rollback" alt="从 32 档局部合回的范围"><p><small>颜色误差取降噪底图与纯色重建之间的 RGB 欧氏距离，统计排除修补掩膜及其外侧 3 像素。块数为整图四邻域连通块。细边表示导出标签的像素界面。三张剖面来自同一幅发表图。</small></p>
+<script>
+const cases=/*DATA*/;
+const byId=id=>document.getElementById(id), modes=['纯色重建','实际分区边','同色标残差'];
+let view=0;
+function show(){
+  const data=cases[byId('panel').value];byId('source').src=data.source;byId('mask').src=data.mask;byId('rollback').src=data.rollback;byId('note').textContent=data.note;
+  byId('unit').textContent=['每个标签只画其代表色，可以直接看出分区保留了多少颜色信息。','深线为每一处标签变化，可沿线和底图对照。','黑 → 红 → 黄对应 RGB 距离 0 → 24 → 48，超过 48 显示为黄色。'][view];
+  byId('rows').replaceChildren();byId('modes').replaceChildren();
+  modes.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(i===view));b.onclick=()=>{view=i;show()};byId('modes').append(b)});
+  for(const [title,images] of data.rows){
+    const block=document.createElement('article'),h=document.createElement('h2'),im=new Image(),info=document.createElement('small'),m=data.metrics[title];
+    h.textContent=title;im.alt=title+' · '+modes[view];im.src=images[view];info.textContent='可观测区平均颜色误差 '+m.observed_mean.toFixed(1)+'　·　整图 '+m.components+' 块　·　小于 16 像素的碎块 '+m.tiny+' 个';block.append(h,im,info);byId('rows').append(block);
+  }
+}
+function init(){const k=location.hash.slice(1);byId('panel').value=Object.hasOwn(cases,k)?k:'p0';show()}
+byId('panel').onchange=()=>{location.hash=byId('panel').value};onhashchange=init;init();
+</script></html>

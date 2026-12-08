@@ -1,0 +1,25 @@
+{
+  "svg_sha256": "e4983604d28803afadb55e73eb85a40d5df10098fb72a3611deef7cd3d44b135",
+  "source": "Fig. 5A crop and the numbered faces in vector_first_01/face_review.png",
+  "material_faces": {
+    "1": [19, 20, 22],
+    "2": [24, 30, 43],
+    "3": [27, 51, 59, 75],
+    "4": [74, 78, 81],
+    "5": [107],
+    "6": [84, 103],
+    "7": [127, 128, 130, 131, 132, 135, 140, 143, 144, 145, 152, 160, 171, 175, 176],
+    "8": [149, 154, 155, 156, 166]
+  },
+  "review_notes": {
+    "1": "Pale upper-right cap. Keep the near-white faces and leave the density label and right frame unassigned.",
+    "2": "Both beige bodies flanking the upper wedge have the same printed density.",
+    "3": "Grey-blue upper wedge, including its darker interior colour band. Leave the black outline unassigned.",
+    "4": "Middle blue layer and blue faces leading to its right tip.",
+    "5": "Main brown body. Leave near-boundary mixed faces and black text unassigned.",
+    "6": "Orange body and the orange face below the middle blue layer. Leave the slender right-frame face unassigned.",
+    "7": "The bottom pink-brown background, separated by the tracer into multiple faces along the texture.",
+    "8": "Slate-grey lens, including separate patches disconnected by the density text. Leave the dark text and outline unassigned."
+  },
+  "unassigned_policy": "Use the nearest reviewed material pixel for unassigned faces, including outlines and annotation. This can split those faces and change geometry inside them."
+}

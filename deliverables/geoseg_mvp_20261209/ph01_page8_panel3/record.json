@@ -1,0 +1,161 @@
+{
+  "case": "ph01_page8_panel3",
+  "labels_sha256": "dbf629ddb8d89298f081c9d67c2f1f607d48ac847c525aa009456820975a0316",
+  "denoised_sha256": "f7ea4f762d72f5646a9b8f1f1f6f50388319a7cd62d1f5e02e8e5dd7fb285acc",
+  "shape": [
+    229,
+    332
+  ],
+  "interfaces": 100,
+  "fit": {
+    "ok": 87,
+    "fallback_short": 13
+  },
+  "marks": [
+    {
+      "id": "H1",
+      "xy": [
+        58,
+        146
+      ],
+      "original_xy": [
+        86,
+        146
+      ],
+      "action": "keep",
+      "segments": [
+        113
+      ],
+      "note": "左翼浅紫和灰紫界面在降噪分区中可见。",
+      "box": [
+        20,
+        121,
+        97,
+        172
+      ]
+    },
+    {
+      "id": "H2a",
+      "xy": [
+        33,
+        273
+      ],
+      "original_xy": [
+        61,
+        273
+      ],
+      "action": "add_point",
+      "segments": [
+        120
+      ],
+      "note": "下部橄榄层左端台阶上角。与 H2b 联动，优先保留两角之间原短段。",
+      "box": [
+        0,
+        248,
+        72,
+        299
+      ]
+    },
+    {
+      "id": "H2b",
+      "xy": [
+        32,
+        281
+      ],
+      "original_xy": [
+        60,
+        281
+      ],
+      "action": "add_point",
+      "segments": [
+        120
+      ],
+      "note": "同一折返下角。原图有短斜切口，平滑曲线明显内缩。",
+      "box": [
+        0,
+        256,
+        71,
+        307
+      ]
+    },
+    {
+      "id": "H4",
+      "xy": [
+        191,
+        141
+      ],
+      "original_xy": [
+        219,
+        141
+      ],
+      "action": "keep",
+      "segments": [
+        114
+      ],
+      "note": "右翼浅紫和灰紫斜界在降噪分区中可见。",
+      "box": [
+        153,
+        116,
+        229,
+        167
+      ]
+    },
+    {
+      "id": "H5",
+      "xy": [
+        120,
+        164
+      ],
+      "original_xy": [
+        148,
+        164
+      ],
+      "action": "inspect_input",
+      "segments": [
+        116
+      ],
+      "note": "中央竖线盖住棕层与紫层的衔接，跨线延伸需人工解释。",
+      "box": [
+        82,
+        139,
+        159,
+        190
+      ]
+    },
+    {
+      "id": "H6",
+      "xy": [
+        72,
+        30
+      ],
+      "original_xy": [
+        100,
+        30
+      ],
+      "action": "inspect_input",
+      "segments": [],
+      "note": "上部深棕与蓝色接触附近残留窄平行边，先检查 SVG 面归属。",
+      "box": [
+        36,
+        6,
+        109,
+        55
+      ]
+    }
+  ],
+  "junctions": 55,
+  "max_junction_drift": 0.0,
+  "source": "VTracer cutout on clean crop; audited material-colour exemplars",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

@@ -1,0 +1,15 @@
+{
+  "source": "runs/ph01_face_repair_01/before_heat.png",
+  "stage": "Frozen before viewing the denoised panel, owners or labels",
+  "coordinates": "panel pixels, upper-left origin, xyxy with exclusive right and bottom",
+  "windows": {
+    "top": {
+      "xyxy": [0, 0, 229, 75],
+      "reason": "Stacked bright curves crowd together across the crown near x=120..165 and fan out to both frame edges. Include both flanks so a long narrow interruption in a band can be followed to its ends."
+    },
+    "lower_left": {
+      "xyxy": [0, 248, 115, 320],
+      "reason": "The lower pair of bright contacts has short left-facing hooks and close, nearly parallel returns at the left edge. Keep both levels and their rise to the right in view to distinguish a false sliver from a supported tip."
+    }
+  }
+}

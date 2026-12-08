@@ -1,0 +1,145 @@
+{
+  "092128bf2f5dee27dd6f.png": {
+    "slots": {
+      "A": "unchanged",
+      "B": "adverse",
+      "C": "unchanged",
+      "D": "adequate",
+      "E": "unchanged"
+    },
+    "note": "The gray wedge narrows leftward between a near-level roof and a descending floor. Before joins those edges too far to the right and has small steps along the roof. A, C and E retain that shortened tip. B thickens and doubles the roof near the junction. D brings the two edges together near the visible pinch-out and keeps the floor continuous.",
+    "requires_human": false
+  },
+  "1611025aa3bdd4ff5de6.png": {
+    "slots": {
+      "A": "adequate",
+      "B": "unchanged",
+      "C": "unchanged",
+      "D": "unchanged",
+      "E": "unchanged"
+    },
+    "note": "Before drops below the diffuse lavender-to-gray transition through the middle of the arc, then turns sharply upward near the right end of the box. A follows the rising transition through that bend and rejoins the upper contour. B through E retain the low shoulder and late turn.",
+    "requires_human": false
+  },
+  "16aa22b73a8d69dd6735.png": {
+    "slots": {
+      "A": "adequate",
+      "B": "partial",
+      "C": "adverse",
+      "D": "unchanged",
+      "E": "unchanged"
+    },
+    "note": "The dark contact slopes gently down to the right. Before has a narrow downward spike beneath its middle, absent from both the image and reference. A removes the spike and follows the contact. B shortens it but leaves a notch. C retains it and adds parallel strokes along the contact. D and E retain the full-depth spike.",
+    "requires_human": false
+  },
+  "55687b9f560ad72815e6.png": {
+    "slots": {
+      "A": "uncertain",
+      "B": "uncertain",
+      "C": "uncertain",
+      "D": "uncertain",
+      "E": "uncertain"
+    },
+    "note": "Dense black crosses and red linework cover the left nose and lower edge of the pale-blue patch in the original. Denoising leaves a broad color fade there. The boards show a similar lobed contour, but the position of the lower scallops cannot be established from that fade, and no reviewed trace is supplied.",
+    "requires_human": true
+  },
+  "703ba38a5480b6742f02.png": {
+    "slots": {
+      "A": "uncertain",
+      "B": "uncertain",
+      "C": "uncertain",
+      "D": "uncertain",
+      "E": "uncertain"
+    },
+    "note": "The candidate lines cross a nearly uniform blue field above and through the lettering in the original. After denoising there is no visible contact to locate the rises, dips, or D's squared steps. The baseline position itself is indeterminate and there is no reviewed trace.",
+    "requires_human": true
+  },
+  "72e586e3b9522e16cbc5.png": {
+    "slots": {
+      "A": "partial",
+      "B": "unchanged",
+      "C": "adequate",
+      "D": "partial",
+      "E": "unchanged"
+    },
+    "note": "Before sags into the brown unit beneath the nearly horizontal dark contact. B and E keep that trough. A lifts a small part of its shoulder but leaves the central low point. C brings a single trace back along the contact with a small central step. D also lifts the trough but leaves two parallel strokes through the middle.",
+    "requires_human": false
+  },
+  "7bdea13c5d0c6e79dd9d.png": {
+    "slots": {
+      "A": "unchanged",
+      "B": "unchanged",
+      "C": "unchanged",
+      "D": "adequate",
+      "E": "partial"
+    },
+    "note": "The brown-to-rust transition descends gradually to the right. Before cuts a deep, narrow V into the rust-colored side at mid-box. A, B and C retain it. D bridges it along the visible slope. E shortens the V but still dips below the transition.",
+    "requires_human": false
+  },
+  "9423eaf2cb54c9e54899.png": {
+    "slots": {
+      "A": "unchanged",
+      "B": "adequate",
+      "C": "adverse",
+      "D": "unchanged",
+      "E": "unchanged"
+    },
+    "note": "The lavender-gray edge crosses the box diagonally. Before turns down the left side, touches the lower brown contact and follows the box bottom. A, D and E retain that rectangular detour. B follows the visible diagonal throughout. C adds serrations to the left and bottom legs while still cutting across the gray band.",
+    "requires_human": false
+  },
+  "95bae6fc17ac3bebbf16.png": {
+    "slots": {
+      "A": "partial",
+      "B": "unchanged",
+      "C": "unchanged",
+      "D": "unchanged",
+      "E": "unchanged"
+    },
+    "note": "Before misses the lower brown-to-rust contact where it enters the left side of the box and descends toward the bottom. B through E still miss it. A traces the sloping contact over the visible segment but closes it with a vertical left side and horizontal base, producing a false triangular region.",
+    "requires_human": false
+  },
+  "b7d96b19f7cf644e0937.png": {
+    "slots": {
+      "A": "uncertain",
+      "B": "unchanged",
+      "C": "adverse",
+      "D": "uncertain",
+      "E": "unchanged"
+    },
+    "note": "The lavender tongue tapers down and left beside a pale vertical stripe. Before preserves the tongue and its returning lower edge, as do B and E. C squares off the end and introduces a ledge on the oblique approach. A and D make a smaller change at the very end, where the stripe obscures the apex; the image cannot resolve that change.",
+    "requires_human": true
+  },
+  "bf2e8e7abbd3cfb0ad13.png": {
+    "slots": {
+      "A": "unchanged",
+      "B": "unchanged",
+      "C": "adverse",
+      "D": "unchanged",
+      "E": "adverse"
+    },
+    "note": "Before preserves the narrow gray wedge, with its nearly level roof and rising floor converging at the dark right-hand junction as in the reference. A, B and D keep this sound tip. C introduces a kink and dark pocket just before convergence. E spreads the junction into a thick cluster of strokes.",
+    "requires_human": false
+  },
+  "e4853881825293c81c9d.png": {
+    "slots": {
+      "A": "partial",
+      "B": "unchanged",
+      "C": "unchanged",
+      "D": "adverse",
+      "E": "unchanged"
+    },
+    "note": "The gray strip has a continuous roof and sloping floor. Before interrupts the roof with two vertical cuts across the strip. B, C and E keep those cuts. A recovers part of the roof from the left but leaves a gap, crosscuts and doubled strokes along the floor. D adds a step to the left cut while leaving the central roof missing.",
+    "requires_human": false
+  },
+  "f99290e4c48fea43f340.png": {
+    "slots": {
+      "A": "unchanged",
+      "B": "unchanged",
+      "C": "adverse",
+      "D": "unchanged",
+      "E": "partial"
+    },
+    "note": "The dark line between the blue areas is almost level. Before bows below it through the middle of the box. A, B and D retain that bow. C adds parallel strokes while the low trace remains. E raises and flattens the center but still runs along the lower side of the dark line, below the reviewed trace.",
+    "requires_human": false
+  }
+}

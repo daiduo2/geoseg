@@ -1,0 +1,54 @@
+{
+  "case": "paper22_fig5a",
+  "labels_sha256": "6c26a0d8df4fd9eb8f72316eef33c0ba1c1aa636bd44865867a2415f77c1a9a3",
+  "denoised_sha256": "b46890e225f4f369d409147203be7b825bd47512835287331eb9627e79c8ef8b",
+  "shape": [
+    453,
+    150
+  ],
+  "interfaces": 15,
+  "fit": {
+    "ok": 15
+  },
+  "marks": [
+    {
+      "id": "A3",
+      "xy": [
+        341.5,
+        121
+      ],
+      "original_xy": [
+        341.5,
+        121
+      ],
+      "action": "keep",
+      "segments": [
+        20,
+        22,
+        23
+      ],
+      "note": "从 v6 标签建图，比较右尖厚度及 v6 原曲线，撤销旧补点建议。",
+      "box": [
+        303,
+        96,
+        380,
+        147
+      ]
+    }
+  ],
+  "junctions": 7,
+  "max_junction_drift": 0.0,
+  "source": "reuse frozen denoised input and reviewed v6 geometry-derived labels",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

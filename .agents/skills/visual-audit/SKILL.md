@@ -2,7 +2,8 @@
 name: visual-audit
 description: >
   Agent-driven visual critic for geophysics segmentation results.
-  Reads the overlay-with-legend and original panel side-by-side, identifies
+  Locates issues on the reconstruction residual, then checks the denoised panel
+  and labeled overlay to identify
   problematic regions by label/color, and outputs a structured RegionalAudit
   with frozen labels, retry labels, and repair suggestions.
   Triggers: "audit this segmentation", "visual audit", "check segmentation quality",
@@ -23,7 +24,7 @@ can act upon.
 
 ```
 User: /visual-audit runs/sandbox/panel_0/labels.npz runs/sandbox/panel_0/panel.png
-Agent: [generates overlay_legend.jpg + views + label_color_map]
+Agent: [reads full-panel residual, records windows, then checks overlay and denoised panel]
        "Audit result: label 2 (green, upper-middle) is fragmented; label 3 (blue,
         right side) covers text. Frozen=[1,4], Retry=[2,3]."
 ```
@@ -50,17 +51,26 @@ crops, and diagnostic signals:
 ```bash
 uv run python -c "
 import json
+from pathlib import Path
 import numpy as np
 from PIL import Image
 from geoseg.modules.segment_engines.regional_fusion import generate_overlay_with_legend
-from geoseg.modules.visual_audit import create_audit_views, save_views, create_audit_crops, save_crops
+from geoseg.modules.visual_audit import compute_color_residual_map, create_audit_views, save_views, create_audit_crops, save_crops
 from geoseg.modules.visual_audit.semantic import compute_semantic_fidelity
 
 labels = np.load('runs/sandbox/{panel_id}/labels.npz')['labels']
-img = np.array(Image.open('{panel_path}').convert('RGB'))
-out_dir = 'runs/sandbox/{panel_id}/visual_audit'
+img = np.array(Image.open('{denoised_panel_path}').convert('RGB'))
+out_dir = Path('runs/sandbox/{panel_id}/visual_audit')
+out_dir.mkdir(parents=True, exist_ok=True)
 
-# Main audit input: overlay with legend
+# Unannotated residual. For an existing experiment use its frozen metric,
+# palette and display scale on all candidates.
+residual = compute_color_residual_map(labels, img)
+np.save(out_dir / 'residual.npy', residual)
+display_cap = 30.0
+Image.fromarray(np.rint(255*np.clip(residual/display_cap, 0, 1)).astype(np.uint8)).save(out_dir/'residual.png')
+
+# Confirmation view
 overlay = generate_overlay_with_legend(img, labels)
 Image.fromarray(overlay).save('runs/sandbox/{panel_id}/overlay_legend.jpg', quality=90)
 
@@ -85,6 +95,8 @@ for lbl in sorted(set(labels.flatten()) - {0}):
     }
 
 report = {
+    'residual': {'path': str(out_dir/'residual.png'), 'units': 'Lab delta E76',
+                 'display_range': [0, display_cap]},
     'views': view_paths,
     'crops': crop_paths,
     'diagnostic_signals': semantic,
@@ -98,11 +110,16 @@ print('overlay_legend.jpg and audit materials ready.')
 "
 ```
 
-### Step 1: Read the Overlay-with-Legend
+### Step 1: Locate issues on the full-panel residual
 
-Read `runs/sandbox/{panel_id}/overlay_legend.jpg` first. It is the primary audit
-input. The bottom-right legend maps each color to a `label_id`. Use the label
-IDs and colors to point at specific regions in your audit output.
+Start with the unannotated reconstruction residual for the delivered geometry.
+For edited curves, rasterize the saved curves before reconstructing material
+colors. Record the metric, palette, scale, valid domain and repair mask. Before
+opening the labeled overlay or historical marks, record candidate windows,
+their residual patterns, and a low-residual control. Then inspect the same
+windows on the denoised panel, reconstruction and boundary overlay. Also check
+dense or doubled edges in low-residual areas for fragmentation. Keep the
+first-pass window list separate from the confirmed and uncertain findings.
 
 Also read the original panel (`panel.png`) and the auxiliary views in
 `visual_audit/views/` as needed:

@@ -1,0 +1,67 @@
+{
+  "A4": {
+    "action": "relocate",
+    "rationale": "Across the left half of the box the pink contour stays nearly level while the pale-lavender contact rises to the right. Move that stretch up to the source transition traced in green.",
+    "confidence": 0.96
+  },
+  "B9": {
+    "action": "keep",
+    "rationale": "The pink contours follow both the nearly level roof and the descending floor of the gray wedge, including where they meet at its thin left tip. The green trace agrees.",
+    "confidence": 0.98
+  },
+  "C8": {
+    "action": "relocate",
+    "rationale": "The pink line bows down into the brown unit through the middle of the box. The dark blue–brown contact and the green trace both run nearly horizontally above it.",
+    "confidence": 0.99
+  },
+  "D2": {
+    "action": "keep",
+    "rationale": "The gray wedge narrows to a tip where the dark contacts converge. Pink and green place the branches at the same junction and follow them through the box.",
+    "confidence": 0.98
+  },
+  "F4": {
+    "action": "defer",
+    "rationale": "The cyan patch grades into blue along several sides, and repaired pixels cover much of the apparent margin. The source gives no single defensible path around the patch.",
+    "confidence": 0.97
+  },
+  "G3": {
+    "action": "split",
+    "rationale": "A second contact between the brown and rust-colored units enters the lower left of the box and slopes down to the right. Green follows that contact, which the current contours omit.",
+    "confidence": 0.99
+  },
+  "H7": {
+    "action": "defer",
+    "rationale": "The pink line crosses a nearly uniform blue field alongside an extensive repair. There is no visible color transition or reviewed trace to establish whether a boundary belongs there.",
+    "confidence": 0.99
+  },
+  "J5": {
+    "action": "split",
+    "rationale": "The gray wedge has a visible dark roof across the box. Its pink roof trace stops at the left edge and resumes at the right, while the floor is already traced. Restore the missing roof between those ends, as shown in green.",
+    "confidence": 0.98
+  },
+  "K7": {
+    "action": "relocate",
+    "rationale": "The existing pale-lavender contact detours down the left side and across the bottom of the box. Reconnect its entry and exit along the sloping color transition traced in green, preserving the separate lower contact.",
+    "confidence": 0.96
+  },
+  "M2": {
+    "action": "despike",
+    "rationale": "A narrow downward tooth interrupts the pink contour near the middle. The brown–rust contact and green trace continue smoothly between its shoulders.",
+    "confidence": 0.99
+  },
+  "R6": {
+    "action": "despike",
+    "rationale": "The pink contour makes a sharp downward excursion into the lower unit. The dark source line and green trace continue at a shallow slope across the base of the excursion.",
+    "confidence": 0.99
+  },
+  "T8": {
+    "action": "defer",
+    "rationale": "The pale unit ends in a pointed tip against a faint vertical stripe. Pink follows the visible tip, but the source leaves the continuation of the contact through the stripe ambiguous.",
+    "confidence": 0.89
+  },
+  "V1": {
+    "action": "relocate",
+    "rationale": "The pink contour sags below the dark line for most of the box. Lift the bowed section to follow the shallow curve shared by the source line and the green trace.",
+    "confidence": 0.99
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "figure": "Zhao et al. (2023), Upper to middle crustal structure beneath the Longmen Shan fault zone: Implications for the growth of eastern Tibet, Fig. 7",
+  "article": "https://www.sciencedirect.com/science/article/pii/S1367912023000226",
+  "doi": "10.1016/j.jseaes.2023.105561",
+  "local_paper": {
+    "path_from_home": "Documents/作业/P0_全文/105_Upper to middle crustal structure beneath the Longmen Shan fault zone_ Implications for the growth of eastern Tibet.pdf",
+    "file_sha256": "93691c95ba4139914795bbc36cc2ec8239c02474f4860bf55cfa6a9a210069c8",
+    "page_one_based": 7,
+    "figure": 7,
+    "pdf_image_xref": 132,
+    "size_wh": [1654, 2387],
+    "raw_pdf_stream_sha256": "643a9603ddd4f8ede74c079226b8f92cf19620aae3f05051c21ed83f16e9c7f6",
+    "decoded_rgb_row_major_sha256": "eb568dc3fa868c46584df8697f2d33fa17066545e9f70c811e6692b7bf30504a",
+    "publisher_to_pdf_check": "Resize publisher Fig. 7 to PDF image size (Pillow Lanczos). All-channel pixel correlation 0.999307. For the colourbar interior [881:1350) x [2310:2314), median absolute RGB error [1, 1, 1] and 95th percentile [4, 2, 6] in 8-bit RGB."
+  },
+  "image_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1367912023000226-gr7_lrg.jpg",
+  "source_file_sha256": "2ead1c25716d9e97d04512bf4f6f69c0772b68a676953c0d0ca51e4e85b6200e",
+  "source_size_wh": [
+    2756,
+    3979
+  ],
+  "republished": {
+    "page": "https://www.ief.ac.cn/kydts/info/2026/96047.html",
+    "figure": "3.5",
+    "image_url": "https://www.ief.ac.cn/upload/a5fffe35-d881-45ac-98db-0dae5c0b3593/20260413/12671776058597878.png",
+    "source_file_sha256": "014fe7cbd37bd5e79eabb43ad62f1baf9915848e2287623441771e23d2d8800a",
+    "size_wh": [
+      1563,
+      2263
+    ]
+  },
+  "crop_xyxy_half_open": [
+    1465,
+    3845,
+    2253,
+    3858
+  ],
+  "strip_file": "newimage_fig7_colorbar.png",
+  "strip_file_sha256": "d7bd84cd987f4660598bf8ee64f1c08760a33627ded749001eef85ce6fba09e2",
+  "calibration": {
+    "quantity": "Vs",
+    "unit": "km/s",
+    "direction": "left (red, slower) to right (blue, faster)",
+    "ticks_full_image_x": [
+      1635,
+      1883,
+      2131
+    ],
+    "tick_values": [
+      3,
+      3.5,
+      4
+    ],
+    "model": "linear least squares through the three printed tick centres; values beyond labelled ticks are extrapolated",
+    "normalization": "0 and 1 denote first and last sampled column centres, x=1465 and x=2252; pixel positions in publisher Fig. 7, origin upper left",
+    "bins": "Equal normalized colour-axis intervals. The chosen bin count is experimental, not a physical layer or material count."
+  },
+  "local_lineage": {
+    "full_file_as_recorded": "/Users/daiduo2/geoseg/newimage.jpg",
+    "crop_script": "experiments/archive/2026-07-pm-repair/pm_repair_round3/crop_panels.py",
+    "curation_script": "scripts/dev/build_curated_examples.py",
+    "curated_manifest": "validation/curated/manifest.jsonl",
+    "relationship": "Sorted top to bottom in the historical crop script; curated JPGs descend from panel_crops/panel_{i}.png. Registration to the publisher image verifies the same figure content, not byte identity of the historical full JPG.",
+    "registration": "Affine ECC on grayscale after multiscale template alignment. Bilinear sampling of publisher RGB at curated pixel centres. Correlations and absolute 8-bit RGB errors exclude a 9-pixel rim.",
+    "panels": [
+      {
+        "panel": "newimage_p0",
+        "jpg_sha256": "49afbf7ddfb4116b5512b70534020014eeffe8e7a381517a06e8f46c3e180e55",
+        "figure_panel": "e",
+        "profile": "s5",
+        "xy_curated_to_publisher_affine": [
+          [
+            2.5519638792573573,
+            0.00003930405961038996,
+            1213.577219861481
+          ],
+          [
+            -0.00002862778485810411,
+            2.5523272558101553,
+            333.24856611701426
+          ]
+        ],
+        "curated_wh": [
+          490,
+          191
+        ],
+        "gray_correlation_interior": 0.996007115487473,
+        "median_abs_rgb_channel_error": [
+          2,
+          2,
+          3
+        ],
+        "p95_abs_rgb_channel_error": [
+          12,
+          10,
+          19
+        ]
+      },
+      {
+        "panel": "newimage_p1",
+        "jpg_sha256": "220922d2a9e95268072a9ba5eb9c804d9fd3e19096d4cbbf7d97168641760b92",
+        "figure_panel": "d",
+        "profile": "s4",
+        "xy_curated_to_publisher_affine": [
+          [
+            2.551738984723926,
+            -0.0002328153099514542,
+            871.7697343878907
+          ],
+          [
+            0.000032734458749565654,
+            2.553896003812497,
+            1045.317230425274
+          ]
+        ],
+        "curated_wh": [
+          688,
+          191
+        ],
+        "gray_correlation_interior": 0.9978661087417149,
+        "median_abs_rgb_channel_error": [
+          2,
+          1,
+          2
+        ],
+        "p95_abs_rgb_channel_error": [
+          8,
+          6,
+          10
+        ]
+      },
+      {
+        "panel": "newimage_p2",
+        "jpg_sha256": "1874dfd306fbffc92798d4fcb53cb1d0fb53444c8a2dd882f1a1837c85c44333",
+        "figure_panel": "c",
+        "profile": "s3",
+        "xy_curated_to_publisher_affine": [
+          [
+            2.5513281384263564,
+            0.00004051021611017154,
+            437.9784298347564
+          ],
+          [
+            0.00009292132804903513,
+            2.5508560149052784,
+            1762.5562806805285
+          ]
+        ],
+        "curated_wh": [
+          859,
+          189
+        ],
+        "gray_correlation_interior": 0.9976330549004387,
+        "median_abs_rgb_channel_error": [
+          2,
+          1,
+          2
+        ],
+        "p95_abs_rgb_channel_error": [
+          7,
+          6,
+          9
+        ]
+      }
+    ]
+  },
+  "local_search": {
+    "scope": "Named full-image search under the Windows home and D drive, including FileHistory. Project-related Office/ZIP media and loose illustrations in the repository, meeting sources and project backups screened for multi-panel matches. Text and selected embedded rasters screened in local geoscience/project PDFs.",
+    "office_zip_containers": 180,
+    "loose_image_paths": 4106,
+    "unique_rasters_checked_office_zip_and_loose": 2108,
+    "pdf_paths": 928,
+    "pdf_documents_examined_after_duplicate_and_length_filters": 796,
+    "pdf_unique_embedded_rasters_checked": 1075,
+    "result": "No byte-verifiable historical newimage.jpg located in the materials checked."
+  }
+}

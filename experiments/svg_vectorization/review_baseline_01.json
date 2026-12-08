@@ -1,0 +1,39 @@
+{
+  "run_id": "baseline_01",
+  "reviewed": ["synthetic_layers/comparison.png", "paper22_fig5a/comparison.png"],
+  "scope": "Review of indexed spline output against the source image and input labels. Frozen labels indicate no follow-up for this pilot, within the reviewed geometry only.",
+  "indexed_spline": {
+    "synthetic_layers": {
+      "frozen_labels": [1, 2, 3],
+      "retry_labels": [4],
+      "notes": "The left-center three-material junction remains visible. The light-blue lens (label 4) remains continuous, but the spline thickens it in the middle and rounds its tips.",
+      "repair_strategy": "post_process",
+      "local_fixes": [
+        {
+          "action": "lower_simplification_tolerance_or_keep_pixel_geometry",
+          "label_ids": [4],
+          "reason": "Preserve the thin lens margin and taper. Pixel round-trip retained the original footprint."
+        }
+      ],
+      "iteration": 1
+    },
+    "paper22_fig5a": {
+      "frozen_labels": [1, 2, 3, 4, 5, 6, 7],
+      "retry_labels": [8],
+      "notes": "The left-central 4/5/6 wedge and upper junction next to label 3 remain visible. The bottom label 8 wedge remains continuous. Check its pointed right tip against the published vector geometry before treating the spline as an edit reference.",
+      "repair_strategy": "post_process",
+      "local_fixes": [
+        {
+          "action": "check_tip_against_registered_source_vector",
+          "label_ids": [8, 5, 6, 7],
+          "reason": "The narrow label 8 wedge has the lowest IoU against the reviewed labels on this panel."
+        }
+      ],
+      "iteration": 1
+    }
+  },
+  "raw_spline": {
+    "synthetic_layers": "The three main regions and thin lens are visible.",
+    "paper22_fig5a": "The main colored regions remain recognizable. The black frame, glyphs in the density annotations and rippled bottom texture also produce filled shapes. The direct trace has no stable material-ID assignment."
+  }
+}

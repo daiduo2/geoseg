@@ -1,0 +1,51 @@
+{
+  "case": "newimage_p1",
+  "labels_sha256": "8306a9445645d669fab9a0ac4fc6275ecac786fd46cf1a31314104304ddd589c",
+  "denoised_sha256": "bed84b12a31e8158977862f5ccb2ba23f041710d2062fb12150c9a672fdd5136",
+  "shape": [
+    675,
+    174
+  ],
+  "interfaces": 6,
+  "fit": {
+    "ok": 5,
+    "fallback_constraint": 1
+  },
+  "marks": [
+    {
+      "id": "N1",
+      "xy": [
+        298,
+        0
+      ],
+      "original_xy": [
+        305,
+        9
+      ],
+      "action": "keep",
+      "segments": [],
+      "note": "旧接点附近没有内部曲线，无需锁点。",
+      "box": [
+        260,
+        0,
+        337,
+        26
+      ]
+    }
+  ],
+  "junctions": 0,
+  "max_junction_drift": 0,
+  "source": "project v4 nearest-median on clean crop; iter5 material palette",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

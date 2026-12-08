@@ -1,0 +1,97 @@
+{
+  "case": "paper23_fig7a",
+  "labels_sha256": "e18d2623b1d7db58bee9f799792217a13a0942fa6e3298f64971f656d648c6d0",
+  "denoised_sha256": "e973d4dabe79d5cf573a98a62dbc5ebaace548e5fa7a981979b4ced8d9b79b1a",
+  "shape": [
+    1496,
+    505
+  ],
+  "interfaces": 46,
+  "fit": {
+    "ok": 41,
+    "fallback_short": 5
+  },
+  "marks": [
+    {
+      "id": "J1",
+      "xy": [
+        669,
+        209
+      ],
+      "original_xy": [
+        669,
+        209
+      ],
+      "action": "inspect_input",
+      "segments": [
+        17
+      ],
+      "note": "红线与黑色虚线交叉处仍有绕笔画的细小边界，须先统一断层描线。",
+      "box": [
+        631,
+        184,
+        708,
+        235
+      ]
+    },
+    {
+      "id": "J2",
+      "xy": [
+        336,
+        186
+      ],
+      "original_xy": [
+        336,
+        186
+      ],
+      "action": "inspect_input",
+      "segments": [
+        19
+      ],
+      "note": "旧格点偏移消失，分区边缘仍绕过虚线笔画。",
+      "box": [
+        298,
+        161,
+        375,
+        212
+      ]
+    },
+    {
+      "id": "J5",
+      "xy": [
+        420,
+        386
+      ],
+      "original_xy": [
+        420,
+        386
+      ],
+      "action": "inspect_input",
+      "segments": [
+        50
+      ],
+      "note": "蓝色区内有一条长斜界穿过空白，继承了历史解释的延长线。先核实是否允许延伸。",
+      "box": [
+        384,
+        362,
+        457,
+        411
+      ]
+    }
+  ],
+  "junctions": 29,
+  "max_junction_drift": 0.0,
+  "source": "clean RGB watershed with historical structural cores; 3 px erosion",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

@@ -1,0 +1,73 @@
+{
+  "case": "newimage_p0",
+  "labels_sha256": "d626a4b80d0276e123c171a61c9dd415c750fb72ac641d51e5985f81c0d3cd96",
+  "denoised_sha256": "ce0ea9ab071ed3c519b9edbeddf6569357ac8d4b436c1da2f2eaa187e5937806",
+  "shape": [
+    476,
+    175
+  ],
+  "interfaces": 5,
+  "fit": {
+    "ok": 3,
+    "fallback_constraint": 2
+  },
+  "marks": [
+    {
+      "id": "C1",
+      "xy": [
+        274,
+        74
+      ],
+      "original_xy": [
+        281,
+        82
+      ],
+      "action": "inspect_input",
+      "segments": [
+        6
+      ],
+      "note": "连续色带的等值区舌尖。位置取决于分档，暂缓补点。",
+      "box": [
+        236,
+        49,
+        313,
+        100
+      ]
+    },
+    {
+      "id": "C2",
+      "xy": [
+        168,
+        111
+      ],
+      "original_xy": [
+        175,
+        119
+      ],
+      "action": "inspect_input",
+      "segments": [],
+      "note": "十字密集区已填补，此处颜色来自插值。",
+      "box": [
+        130,
+        86,
+        207,
+        137
+      ]
+    }
+  ],
+  "junctions": 0,
+  "max_junction_drift": 0,
+  "source": "project v4 nearest-median on clean crop; iter5 material palette",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

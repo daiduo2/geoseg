@@ -1,0 +1,273 @@
+{
+  "case": "ph01_page8_panel3",
+  "frozen_scan": "corner_residual_scan.json",
+  "frozen_scan_sha256": "782fb1823286f20d3a7f2f6b12a0a4e11d938dfa7a7e8aab12f35495d7ecd0e0",
+  "inputs": {
+    "source": "experiments/multiscene_boundary/runs/ph01_full_replay_01/blind/source.png",
+    "comparison": "experiments/multiscene_boundary/runs/denoised_03/ph01_page8_panel3/comparison.png",
+    "curves": "experiments/multiscene_boundary/runs/ph01_full_replay_01/curves_after.npz",
+    "curves_sha256": "dbaea96e2627708ffa289d1c329de4a6170eaaf6c7b06fa44c571579b72a3bfe"
+  },
+  "coordinates": "裁图 229×332，左上原点，x 向右、y 向下。exact_index 是 exact_<branch_id> 的零基行号，xy 是像素格边上的顶点。gap_px 是顶点到同一 smooth_ 折线最近线段的欧氏距离，单位 px。",
+  "basis": "先冻结全幅残差窗口，再看源图、历史四联及本轮 NPZ 的同窗放大。四联用于核对材料和 exact，上轮六点后的 smooth 以 NPZ 为准。",
+  "new_shape_constraints": [
+    {
+      "window": "W14",
+      "branch_id": 116,
+      "label_pair": [
+        7,
+        8
+      ],
+      "confidence": "高，局部双折",
+      "anchors": [
+        {
+          "exact_index": 467,
+          "xy": [
+            73,
+            170
+          ],
+          "gap_px": 1.34
+        },
+        {
+          "exact_index": 483,
+          "xy": [
+            77,
+            182
+          ],
+          "gap_px": 1.88
+        }
+      ],
+      "reason": "原图灰紫／棕灰界先向左凸，再向右凸，随后接向左下的长边；中间短斜段两侧色块连续，且远离竖纹。smooth 的两次换向均向内收。上折的 exact 左缘为 x=73、y=168–173 的短平台，取中间顶点；下折取右缘转回左下的位置。",
+      "scope": "成对保住这段折返的横向幅度，接回两侧现线。"
+    },
+    {
+      "window": "W15",
+      "branch_id": 119,
+      "label_pair": [
+        8,
+        9
+      ],
+      "confidence": "舌形高，真实尖端的像素位置中等偏低",
+      "anchors": [
+        {
+          "exact_index": 260,
+          "xy": [
+            102,
+            186
+          ],
+          "gap_px": 2.76
+        },
+        {
+          "exact_index": 201,
+          "xy": [
+            80,
+            221
+          ],
+          "gap_px": 2.27
+        }
+      ],
+      "reason": "原图中锈棕色向右上伸入棕灰层，侧边折回左下，又接入向右展开的缓弧；两个不同方向的端部均有源图色带支持。smooth 缩短右上端，也抬高左下回折。低对比渐变跨过端部，exact 只给出已有分区内可重复定位的保形点。",
+      "scope": "分别约束舌的右上尖和左下回折，各自接回附近原线；保留两点间的长侧边。以现有 exact 为限，真实末端的延伸量留待上游判定。"
+    }
+  ],
+  "deferred": [
+    {
+      "windows": [
+        "W10"
+      ],
+      "branch_id": 116,
+      "exact_examples": [
+        {
+          "exact_index": 286,
+          "xy": [
+            154,
+            70
+          ],
+          "gap_px": 2.27
+        }
+      ],
+      "reason": "上方另一个棕灰楔的尖顶可见，与蓝灰／浅紫接点贴得很近，靠竖纹一侧色界渐消。exact 留出窄缝，源图分辨不出楔尖与接点实际是否接触。保留当前邻接，暂缓锁点。"
+    },
+    {
+      "windows": [
+        "W09",
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "branch_id": 116,
+      "exact_examples": [
+        {
+          "exact_index": 155,
+          "xy": [
+            118,
+            163
+          ],
+          "gap_px": 2.21
+        },
+        {
+          "exact_index": 153,
+          "xy": [
+            119,
+            164
+          ],
+          "gap_px": 2.17
+        }
+      ],
+      "reason": "W13 的灰紫楔下端确有折回，但恰压在 x≈118 的跨层竖纹上。两个顶点是同一格状尖底备查位置。W09、W12、W16 中同方向竖纹跨过不同色层，无法据以固定材料转角。"
+    },
+    {
+      "windows": [
+        "W18"
+      ],
+      "branch_ids": [
+        124,
+        129
+      ],
+      "exact_examples": [
+        {
+          "branch_id": 124,
+          "exact_index": 10,
+          "xy": [
+            16,
+            302
+          ],
+          "gap_px": 2.03
+        },
+        {
+          "branch_id": 129,
+          "exact_index": 6,
+          "xy": [
+            14,
+            304
+          ],
+          "gap_px": 1.48
+        }
+      ],
+      "reason": "橄榄带下缘向橙红底伸出的短尖在原图可辨。exact 已将一处视觉接触拆成两支（9/10 与 9/11），两支各自平滑仍留窄面。先查面归属、重定位下缘；单独锁其中一支会固化窄面。"
+    },
+    {
+      "windows": [
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W06",
+        "W07"
+      ],
+      "branch_examples": [
+        [
+          38,
+          45
+        ],
+        [
+          59,
+          90
+        ],
+        [
+          63,
+          92
+        ],
+        [
+          91,
+          102
+        ]
+      ],
+      "reason": "上部深棕、青绿和蓝灰的层界可追踪。部分缓边在 exact 中已出现很窄的平行轮廓或封闭小面，尤其左肩和右上斜边；源图缺少逐段独立细层的证据。检查上游窄面，不逐个锁定台阶。"
+    },
+    {
+      "windows": [
+        "W04"
+      ],
+      "branch_examples": [
+        75,
+        76,
+        77
+      ],
+      "reason": "拱顶棕带内出现短竖边及小回环，邻近跨层竖纹。源图支持连续的棕带，内部颜色缓变。短边和回环已在 exact 中，先查同色面归属。"
+    },
+    {
+      "windows": [
+        "W19",
+        "W20"
+      ],
+      "branch_examples": [
+        121,
+        126,
+        122,
+        127,
+        125,
+        130,
+        128
+      ],
+      "reason": "下部缓弧有成段双线，右侧尾部同样在 exact 已分支。底部橙红材料内靠左的 x≈2 竖边沿裁边延续，源图未见相应材料界。先查夹面和边框，缓弧本身保留。"
+    }
+  ],
+  "previously_fixed": [
+    {
+      "window": "W08",
+      "branch_id": 104,
+      "xy": [
+        [
+          41,
+          90
+        ],
+        [
+          43,
+          103
+        ]
+      ]
+    },
+    {
+      "window": "W11",
+      "branch_id": 113,
+      "xy": [
+        [
+          57,
+          136
+        ],
+        [
+          62,
+          146
+        ]
+      ]
+    },
+    {
+      "window": "W17",
+      "branch_id": 120,
+      "xy": [
+        [
+          33,
+          273
+        ],
+        [
+          32,
+          281
+        ]
+      ]
+    }
+  ],
+  "control_review": [
+    [
+      "C1",
+      "右上缓弧尾维持走向；邻近窄面另见上部疑点。"
+    ],
+    [
+      "C2",
+      "116 左端平展弧贴随源图。"
+    ],
+    [
+      "C3",
+      "119 舌根以右为连续缓弧。"
+    ],
+    [
+      "C4",
+      "120 下部斜坡平缓，已有双折位于更左侧。"
+    ],
+    [
+      "C5",
+      "橄榄带右下平滑下降，无局部换向。"
+    ]
+  ],
+  "control_action": "对照区域均无需新增尖角约束。"
+}

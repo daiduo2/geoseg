@@ -1,0 +1,67 @@
+{
+  "A4": {
+    "action": "keep",
+    "rationale": "The contour follows the pale lavender to gray contact as it curves upward to the right, including through the editable box.",
+    "confidence": 0.95
+  },
+  "B9": {
+    "action": "keep",
+    "rationale": "The contours meet where the slate-gray wedge pinches out and follow its nearly level roof and dipping floor inside the box.",
+    "confidence": 0.96
+  },
+  "C8": {
+    "action": "relocate",
+    "rationale": "The blue–tan contact stays level across the box. The existing contour bows down into the tan unit and should shift up to the visible contact.",
+    "confidence": 0.99
+  },
+  "D2": {
+    "action": "keep",
+    "rationale": "The contours converge at the dark tip of the gray wedge and continue along the visible contact to its right.",
+    "confidence": 0.94
+  },
+  "F4": {
+    "action": "defer",
+    "rationale": "The cyan patch grades into the surrounding blue, and repaired pixels cover much of its lobed margin. The position of a geological contact is ambiguous.",
+    "confidence": 0.93
+  },
+  "G3": {
+    "action": "split",
+    "rationale": "A continuous contact between the brown layer and the rust-colored layer dips to the right through the lower part of the box. It has no corresponding contour.",
+    "confidence": 0.98
+  },
+  "H7": {
+    "action": "defer",
+    "rationale": "The contour crosses a visually uniform blue-gray field near the edge of a broad repaired area. The surrounding crop gives no clear contact to trace here.",
+    "confidence": 0.98
+  },
+  "J5": {
+    "action": "split",
+    "rationale": "The slate-gray bed has a visible, nearly horizontal roof across the box. The roof contour disappears between two vertical steps, while the floor remains traced. Recover the missing roof.",
+    "confidence": 0.97
+  },
+  "K7": {
+    "action": "split",
+    "rationale": "The pale lavender layer meets the gray layer along a continuous diagonal. The contour follows the box margins through this interval, leaving the diagonal contact untraced.",
+    "confidence": 0.96
+  },
+  "M2": {
+    "action": "despike",
+    "rationale": "A narrow downward tooth interrupts the contour on the brown–rust contact. The contact continues smoothly across the base of that tooth.",
+    "confidence": 0.99
+  },
+  "R6": {
+    "action": "despike",
+    "rationale": "The dark contact slopes gently across the box. A single narrow V in the contour projects below it into the pink bed.",
+    "confidence": 0.99
+  },
+  "T8": {
+    "action": "keep",
+    "rationale": "The contour rounds the pointed end of the pale lavender tongue and follows both visible flanks inside the box.",
+    "confidence": 0.96
+  },
+  "V1": {
+    "action": "relocate",
+    "rationale": "The dark source line stays nearly level through the box. The contour sags below it over a broad central stretch and should move up to the line.",
+    "confidence": 0.99
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "suite": "denoised_8",
+  "cases": {
+    "newimage_p1": "denoised_02",
+    "paper22_fig5a": "denoised_02",
+    "paper22_fig6": "denoised_02",
+    "paper23_fault_guided": "denoised_02",
+    "newimage_p0": "denoised_02",
+    "newimage_p2": "denoised_02",
+    "ph01_page8_panel3": "denoised_03",
+    "paper23_fig7a": "denoised_02"
+  }
+}

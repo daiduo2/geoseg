@@ -1,0 +1,15 @@
+{
+  "svg_sha256": "024b42a096828c096457785af1c335391bc20ec95704d9f07e69e6a76ee9eef6",
+  "source": "Fig. 5A local text-box fill and vector_first_text_fill_01/face_review.png",
+  "material_faces": {
+    "1": [19, 20],
+    "2": [22, 28, 29, 31, 33],
+    "3": [25, 39],
+    "4": [40, 44, 47],
+    "5": [64],
+    "6": [50, 60],
+    "7": [70, 71, 73, 82, 83, 86, 88, 95, 97, 102, 103],
+    "8": [89, 94]
+  },
+  "review_notes": "The bottom textured material still has multiple faces. The slate-coloured lens is represented by two large faces. Mixed border and outline faces remain unassigned for nearest-material fill."
+}

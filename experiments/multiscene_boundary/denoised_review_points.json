@@ -1,0 +1,463 @@
+{
+  "coordinate_system": "xy、box 为降噪裁图格点，original_xy 为原裁图格点，两者以 lineage.json 的 crop_xyxy 平移。",
+  "panels": {
+    "newimage_p0": [
+      {
+        "id": "C1",
+        "xy": [
+          274,
+          74
+        ],
+        "original_xy": [
+          281,
+          82
+        ],
+        "action": "inspect_input",
+        "segments": [
+          6
+        ],
+        "note": "连续色带的等值区舌尖。位置取决于分档，暂缓补点。",
+        "box": [
+          236,
+          49,
+          313,
+          100
+        ]
+      },
+      {
+        "id": "C2",
+        "xy": [
+          168,
+          111
+        ],
+        "original_xy": [
+          175,
+          119
+        ],
+        "action": "inspect_input",
+        "segments": [],
+        "note": "十字密集区已填补，此处颜色来自插值。",
+        "box": [
+          130,
+          86,
+          207,
+          137
+        ]
+      }
+    ],
+    "newimage_p1": [
+      {
+        "id": "N1",
+        "xy": [
+          298,
+          0
+        ],
+        "original_xy": [
+          305,
+          9
+        ],
+        "action": "keep",
+        "segments": [],
+        "note": "旧接点附近没有内部曲线，无需锁点。",
+        "box": [
+          260,
+          0,
+          337,
+          26
+        ]
+      }
+    ],
+    "newimage_p2": [
+      {
+        "id": "D2",
+        "xy": [
+          486,
+          77
+        ],
+        "original_xy": [
+          493,
+          83
+        ],
+        "action": "inspect_input",
+        "segments": [],
+        "note": "红线与十字经吸收，遮挡中心仍有色差。旧 D1 位于本次数据域外。",
+        "box": [
+          448,
+          52,
+          525,
+          103
+        ]
+      }
+    ],
+    "paper22_fig5a": [
+      {
+        "id": "A3",
+        "xy": [
+          341.5,
+          121
+        ],
+        "original_xy": [
+          341.5,
+          121
+        ],
+        "action": "keep",
+        "segments": [
+          20,
+          22,
+          23
+        ],
+        "note": "从 v6 标签建图，比较右尖厚度及 v6 原曲线，撤销旧补点建议。",
+        "box": [
+          303,
+          96,
+          380,
+          147
+        ]
+      }
+    ],
+    "paper22_fig6": [
+      {
+        "id": "B1",
+        "xy": [
+          206,
+          94
+        ],
+        "original_xy": [
+          206,
+          94
+        ],
+        "action": "inspect_input",
+        "segments": [
+          15
+        ],
+        "note": "实线向左延伸，分区在虚线间隙中折返。先确认两段线如何连接。",
+        "box": [
+          168,
+          69,
+          245,
+          120
+        ]
+      },
+      {
+        "id": "B3",
+        "xy": [
+          261,
+          139
+        ],
+        "original_xy": [
+          261,
+          139
+        ],
+        "action": "inspect_input",
+        "segments": [
+          16
+        ],
+        "note": "底部蓝色过渡曾被白字和箭头遮挡，分界仍受历史种子影响。",
+        "box": [
+          223,
+          114,
+          300,
+          165
+        ]
+      }
+    ],
+    "paper23_fault_guided": [
+      {
+        "id": "Q3",
+        "xy": [
+          1720,
+          286
+        ],
+        "original_xy": [
+          1720,
+          286
+        ],
+        "action": "inspect_input",
+        "segments": [
+          31
+        ],
+        "note": "虚线间隙出现轮廓波动，先确认解释线经过笔画中心还是边缘。",
+        "box": [
+          1682,
+          261,
+          1759,
+          312
+        ]
+      },
+      {
+        "id": "Q4",
+        "xy": [
+          620,
+          526
+        ],
+        "original_xy": [
+          620,
+          526
+        ],
+        "action": "inspect_input",
+        "segments": [
+          45
+        ],
+        "note": "同一断层的另一版裁图也在两段红线之间补出了长斜界。两版共有此先验。",
+        "box": [
+          584,
+          502,
+          657,
+          551
+        ]
+      }
+    ],
+    "paper23_fig7a": [
+      {
+        "id": "J1",
+        "xy": [
+          669,
+          209
+        ],
+        "original_xy": [
+          669,
+          209
+        ],
+        "action": "inspect_input",
+        "segments": [
+          17
+        ],
+        "note": "红线与黑色虚线交叉处仍有绕笔画的细小边界，须先统一断层描线。",
+        "box": [
+          631,
+          184,
+          708,
+          235
+        ]
+      },
+      {
+        "id": "J2",
+        "xy": [
+          336,
+          186
+        ],
+        "original_xy": [
+          336,
+          186
+        ],
+        "action": "inspect_input",
+        "segments": [
+          19
+        ],
+        "note": "旧格点偏移消失，分区边缘仍绕过虚线笔画。",
+        "box": [
+          298,
+          161,
+          375,
+          212
+        ]
+      },
+      {
+        "id": "J5",
+        "xy": [
+          420,
+          386
+        ],
+        "original_xy": [
+          420,
+          386
+        ],
+        "action": "inspect_input",
+        "segments": [
+          50
+        ],
+        "note": "蓝色区内有一条长斜界穿过空白，继承了历史解释的延长线。先核实是否允许延伸。",
+        "box": [
+          384,
+          362,
+          457,
+          411
+        ]
+      }
+    ],
+    "ph01_page8_panel3": [
+      {
+        "id": "H1",
+        "xy": [
+          58,
+          146
+        ],
+        "original_xy": [
+          86,
+          146
+        ],
+        "action": "keep",
+        "segments": [
+          113
+        ],
+        "note": "左翼浅紫和灰紫界面在降噪分区中可见。",
+        "box": [
+          20,
+          121,
+          97,
+          172
+        ]
+      },
+      {
+        "id": "H2a",
+        "xy": [
+          33,
+          273
+        ],
+        "original_xy": [
+          61,
+          273
+        ],
+        "action": "add_point",
+        "segments": [
+          120
+        ],
+        "note": "下部橄榄层左端台阶上角。与 H2b 联动，优先保留两角之间原短段。",
+        "box": [
+          0,
+          248,
+          72,
+          299
+        ]
+      },
+      {
+        "id": "H2b",
+        "xy": [
+          32,
+          281
+        ],
+        "original_xy": [
+          60,
+          281
+        ],
+        "action": "add_point",
+        "segments": [
+          120
+        ],
+        "note": "同一折返下角。原图有短斜切口，平滑曲线明显内缩。",
+        "box": [
+          0,
+          256,
+          71,
+          307
+        ]
+      },
+      {
+        "id": "H4",
+        "xy": [
+          191,
+          141
+        ],
+        "original_xy": [
+          219,
+          141
+        ],
+        "action": "keep",
+        "segments": [
+          114
+        ],
+        "note": "右翼浅紫和灰紫斜界在降噪分区中可见。",
+        "box": [
+          153,
+          116,
+          229,
+          167
+        ]
+      },
+      {
+        "id": "H5",
+        "xy": [
+          120,
+          164
+        ],
+        "original_xy": [
+          148,
+          164
+        ],
+        "action": "inspect_input",
+        "segments": [
+          116
+        ],
+        "note": "中央竖线盖住棕层与紫层的衔接，跨线延伸需人工解释。",
+        "box": [
+          82,
+          139,
+          159,
+          190
+        ]
+      },
+      {
+        "id": "H6",
+        "xy": [
+          72,
+          30
+        ],
+        "original_xy": [
+          100,
+          30
+        ],
+        "action": "inspect_input",
+        "segments": [],
+        "note": "上部深棕与蓝色接触附近残留窄平行边，先检查 SVG 面归属。",
+        "box": [
+          36,
+          6,
+          109,
+          55
+        ]
+      }
+    ]
+  },
+  "thin_sections": {
+    "paper22_fig5a": {
+      "label": 8,
+      "segments": [
+        20,
+        22,
+        23
+      ],
+      "x_positions": [
+        210.5,
+        215.5,
+        340.5,
+        341.5,
+        343.5,
+        344.5
+      ]
+    }
+  },
+  "inputs": {
+    "newimage_p1": {
+      "denoised": "bed84b12a31e8158977862f5ccb2ba23f041710d2062fb12150c9a672fdd5136",
+      "labels": "8306a9445645d669fab9a0ac4fc6275ecac786fd46cf1a31314104304ddd589c"
+    },
+    "paper22_fig5a": {
+      "denoised": "b46890e225f4f369d409147203be7b825bd47512835287331eb9627e79c8ef8b",
+      "labels": "6c26a0d8df4fd9eb8f72316eef33c0ba1c1aa636bd44865867a2415f77c1a9a3"
+    },
+    "paper22_fig6": {
+      "denoised": "c2de85c928bebab5a1991bff4c067b88460c4f6d2c9e0a1026c486086d750ca5",
+      "labels": "6218e46545da597753a7ba8e5abacd9032c38339e6e9ed97f5fbc058ebd4eca6"
+    },
+    "paper23_fault_guided": {
+      "denoised": "e68467ffd5cf9aaceb968fd95204db8afde3dfa3d97a1d88a889cb68b0ce5f84",
+      "labels": "127a09bb53b5922c9848462f65a1b19b549423f83293b8e4d40c7fbb976ebc26"
+    },
+    "newimage_p0": {
+      "denoised": "ce0ea9ab071ed3c519b9edbeddf6569357ac8d4b436c1da2f2eaa187e5937806",
+      "labels": "d626a4b80d0276e123c171a61c9dd415c750fb72ac641d51e5985f81c0d3cd96"
+    },
+    "newimage_p2": {
+      "denoised": "f3206883fb4a0c0904012ed4ad7661e00f23268259623f54b1a29261db94b923",
+      "labels": "cbb098c0b64404b664484d160786876b8458289058de067fd60a9268df1d50d2"
+    },
+    "ph01_page8_panel3": {
+      "denoised": "f7ea4f762d72f5646a9b8f1f1f6f50388319a7cd62d1f5e02e8e5dd7fb285acc",
+      "labels": "dbf629ddb8d89298f081c9d67c2f1f607d48ac847c525aa009456820975a0316"
+    },
+    "paper23_fig7a": {
+      "denoised": "e973d4dabe79d5cf573a98a62dbc5ebaace548e5fa7a981979b4ced8d9b79b1a",
+      "labels": "e18d2623b1d7db58bee9f799792217a13a0942fa6e3298f64971f656d648c6d0"
+    }
+  }
+}

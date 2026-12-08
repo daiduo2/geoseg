@@ -1,0 +1,74 @@
+{
+  "case": "paper22_fig6",
+  "labels_sha256": "6218e46545da597753a7ba8e5abacd9032c38339e6e9ed97f5fbc058ebd4eca6",
+  "denoised_sha256": "c2de85c928bebab5a1991bff4c067b88460c4f6d2c9e0a1026c486086d750ca5",
+  "shape": [
+    369,
+    180
+  ],
+  "interfaces": 12,
+  "fit": {
+    "ok": 12
+  },
+  "marks": [
+    {
+      "id": "B1",
+      "xy": [
+        206,
+        94
+      ],
+      "original_xy": [
+        206,
+        94
+      ],
+      "action": "inspect_input",
+      "segments": [
+        15
+      ],
+      "note": "实线向左延伸，分区在虚线间隙中折返。先确认两段线如何连接。",
+      "box": [
+        168,
+        69,
+        245,
+        120
+      ]
+    },
+    {
+      "id": "B3",
+      "xy": [
+        261,
+        139
+      ],
+      "original_xy": [
+        261,
+        139
+      ],
+      "action": "inspect_input",
+      "segments": [
+        16
+      ],
+      "note": "底部蓝色过渡曾被白字和箭头遮挡，分界仍受历史种子影响。",
+      "box": [
+        223,
+        114,
+        300,
+        165
+      ]
+    }
+  ],
+  "junctions": 6,
+  "max_junction_drift": 0.0,
+  "source": "clean RGB watershed with historical structural cores; 3 px erosion",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

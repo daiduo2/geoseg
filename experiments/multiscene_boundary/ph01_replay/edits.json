@@ -1,0 +1,9 @@
+{
+  "before_sha256": "cd0a51ce35c324dab357eaff559d280dab6d7a894d4f9de31bf4f4e68fdd87b6",
+  "method": "On each shared polyline retain the original curve through both shoulder samples. Between those samples connect the two reviewed corner controls with straight segments. Coordinates are in the denoised crop.",
+  "patches": [
+    {"interface": 104, "marks": ["B04-a1", "B04-a2"], "shoulder_indices": [125,161], "anchors": [[41,90],[43,103]], "zoom_xyxy":[22,78,76,115]},
+    {"interface": 113, "marks": ["B04-b1", "B04-b2"], "shoulder_indices": [197,235], "anchors": [[57,136],[62,146]], "zoom_xyxy":[34,122,88,159]},
+    {"interface": 120, "marks": ["H2a","H2b"], "shoulder_indices": [25,56], "anchors": [[33,273],[32,281]], "zoom_xyxy":[8,257,62,294]}
+  ]
+}

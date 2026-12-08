@@ -1,0 +1,13 @@
+{
+  "coordinates": "xyxy, cropped ph01, exclusive right and bottom",
+  "stage": "Read paired pure residuals on the same 0-60 RGB scale before examining the paired source crops or the component inventory. The previous findings and requested right-side intervals were already known.",
+  "windows": [
+    ["roof", [80, 0, 182, 40], "拱顶亮边被竖纹穿过，多条亮边接近"],
+    ["left", [0, 271, 115, 319], "左下回折与并行亮边"],
+    ["right_mid", [112, 272, 166, 308], "已指定偏右窗口，亮线上有短平行段"],
+    ["right_edge", [205, 296, 229, 321], "已指定贴框窗口，斜亮边延续到图框"],
+    ["thin", [1, 13, 85, 73], "顶翼连续平行亮边，窄带对照"],
+    ["tongue", [62, 176, 115, 227], "中心偏左暗背景上的细折返，尖端对照"],
+    ["quiet", [160, 225, 197, 251], "低残差内部对照"]
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "A4": {
+    "action": "relocate",
+    "rationale": "Through the middle of the box the pale lavender band curves upward, while the traced edge stays low and nearly level in the darker material. The visible color transition gives a path back to the existing edge at either end.",
+    "confidence": 0.94
+  },
+  "B9": {
+    "action": "keep",
+    "rationale": "The gray wedge narrows leftward until its dark upper and lower contacts meet. Both traced branches follow that taper, and the orange patch lies beyond the boxed tip.",
+    "confidence": 0.94
+  },
+  "C8": {
+    "action": "relocate",
+    "rationale": "The dark contact between blue and tan runs straight across the box. The traced edge sags into the tan and returns. The orange patches leave the contact itself visible.",
+    "confidence": 0.99
+  },
+  "D2": {
+    "action": "keep",
+    "rationale": "The lower dark margin of the gray wedge rises to meet its upper margin at the right-hand tip. The overlying sloping contact reaches the same junction, supporting the convergence seen in the trace.",
+    "confidence": 0.98
+  },
+  "F4": {
+    "action": "defer",
+    "rationale": "The traced lobes follow a pale blue patch, but orange covers much of the patch and its surroundings. The source crop shows diffuse mottling, with too little continuous contrast to place a material contact through the box.",
+    "confidence": 0.96
+  },
+  "G3": {
+    "action": "split",
+    "rationale": "A continuous boundary between taupe above and rust below slopes down to the right through the box. The trace follows the separate lavender contact higher up and misses this lower division.",
+    "confidence": 0.98
+  },
+  "H7": {
+    "action": "defer",
+    "rationale": "The boxed source patch appears uniformly blue. The jagged trace crosses the margin of a broad replaced strip, and the original crop offers no discernible contact to anchor a repair there.",
+    "confidence": 0.98
+  },
+  "J5": {
+    "action": "split",
+    "rationale": "The gray wedge remains visibly distinct from tan along its dark, nearly level upper margin. Between the two vertical pink segments that upper contact is missing, while the sloping lower margin is already traced. The dark upper margin remains visible along the top of the orange patch.",
+    "confidence": 0.96
+  },
+  "K7": {
+    "action": "relocate",
+    "rationale": "The lavender-to-mauve contact slopes down to the right across the box. Its trace enters and exits on that contact but takes a rectangular detour through mauve between those points. The visible slope supports reconnecting the two ends.",
+    "confidence": 0.96
+  },
+  "M2": {
+    "action": "despike",
+    "rationale": "A single narrow pink tooth points downward into the rust layer. The brown-to-rust color transition slopes smoothly past it and agrees with the trace on either side.",
+    "confidence": 0.98
+  },
+  "R6": {
+    "action": "despike",
+    "rationale": "A narrow V drops below the gently sloping dark contact into the pink layer. The dark line continues across the mouth of the V and stays visible between the orange patches.",
+    "confidence": 0.99
+  },
+  "T8": {
+    "action": "keep",
+    "rationale": "The pale lavender body tapers to a point against the brown material. Its steep left flank and shallow lower flank meet at the bend in the trace, and the same pointed shape is visible in the panel crop.",
+    "confidence": 0.97
+  },
+  "V1": {
+    "action": "relocate",
+    "rationale": "A dark line crosses the boxed blue area with only slight curvature. The trace drops below it through the middle and rejoins it on the right. The orange patch is above the line.",
+    "confidence": 0.99
+  }
+}

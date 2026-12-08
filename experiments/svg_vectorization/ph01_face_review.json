@@ -1,0 +1,65 @@
+{
+  "trace": "default",
+  "svg_sha256": "eaae16686ed9abeefc2b703a6c6afd360d7dbbe3bfcfacd1aecae2db36285704",
+  "old_label": 2,
+  "new_label": 7,
+  "coordinate_system": "Parent panel pixel centers, x right and y down. SVG x is offset by 28 pixels.",
+  "regions": [
+    {
+      "name": "M01_left_main",
+      "path_ids": [48],
+      "box_xyxy": [28, 13, 150, 176],
+      "seed_xy": [110, 62],
+      "reason": "Main light-lavender area west of the left vertical trace, including the visible S3 step."
+    },
+    {
+      "name": "M01_upper_cap",
+      "path_ids": [40],
+      "box_xyxy": [146, 12, 173, 57],
+      "seed_xy": [157, 26],
+      "reason": "Same visible lavender fill east of the left vertical trace. Retain the pre-existing line labels and keep the contact interrupted there."
+    },
+    {
+      "name": "M02_right",
+      "path_ids": [17],
+      "box_xyxy": [177, 74, 258, 173],
+      "seed_xy": [207, 128],
+      "reason": "Right light-lavender flank. This SVG face also contains the image margin, so use only the reviewed connected patch within original label 2."
+    }
+  ],
+  "edge_slivers": [
+    {
+      "name": "left_existing_blue_lavender_edge",
+      "scan": "left",
+      "box_xyxy": [28, 16, 147, 169],
+      "max_gap_px": 4,
+      "reason": "Keep the single existing blue/lavender edge and the left crop limit, closing only the narrow leftover strip between it and the reviewed pale face."
+    },
+    {
+      "name": "existing_roof_over_left_lavender",
+      "scan": "top",
+      "box_xyxy": [119, 10, 171, 59],
+      "max_gap_px": 4,
+      "reason": "The narrow strip just underneath the existing roof has the same visible pale fill."
+    },
+    {
+      "name": "right_existing_blue_lavender_edge",
+      "scan": "top",
+      "box_xyxy": [180, 73, 257, 173],
+      "max_gap_px": 4,
+      "reason": "Keep the existing right upper blue/lavender edge and remove only the narrow parallel strip introduced by clipping the SVG face."
+    },
+    {
+      "name": "left_edge_two_row_turn",
+      "scan": "left",
+      "box_xyxy": [50, 112, 70, 114],
+      "max_gap_px": 5,
+      "reason": "At these two rows the enlarged source still shows a single blue-to-lavender contact. Close the remaining five-pixel rim in this window."
+    }
+  ],
+  "held_for_review": [
+    "Continuation between the two purple contacts behind the central overprinted lines",
+    "The broad and soft lower brown/rust transition",
+    "The existing axis-tick and vertical line labels"
+  ]
+}

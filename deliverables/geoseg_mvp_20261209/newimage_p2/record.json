@@ -1,0 +1,51 @@
+{
+  "case": "newimage_p2",
+  "labels_sha256": "cbb098c0b64404b664484d160786876b8458289058de067fd60a9268df1d50d2",
+  "denoised_sha256": "f3206883fb4a0c0904012ed4ad7661e00f23268259623f54b1a29261db94b923",
+  "shape": [
+    845,
+    175
+  ],
+  "interfaces": 10,
+  "fit": {
+    "ok": 8,
+    "fallback_constraint": 2
+  },
+  "marks": [
+    {
+      "id": "D2",
+      "xy": [
+        486,
+        77
+      ],
+      "original_xy": [
+        493,
+        83
+      ],
+      "action": "inspect_input",
+      "segments": [],
+      "note": "红线与十字经吸收，遮挡中心仍有色差。旧 D1 位于本次数据域外。",
+      "box": [
+        448,
+        52,
+        525,
+        103
+      ]
+    }
+  ],
+  "junctions": 0,
+  "max_junction_drift": 0,
+  "source": "project v4 nearest-median on clean crop; iter5 material palette",
+  "config": {
+    "degree": 3,
+    "knot_spacing": 8.0,
+    "alpha3": 0.25,
+    "smoothing": 1.0,
+    "corridor": 3.0,
+    "area_tolerance": 0.02,
+    "min_points": 4,
+    "min_length": 6.0,
+    "max_reductions": 6
+  },
+  "manual": null
+}

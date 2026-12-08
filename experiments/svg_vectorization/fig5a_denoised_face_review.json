@@ -1,0 +1,15 @@
+{
+  "svg_sha256": "80614f84ecce1adcd6b82839c3b1a239ef9ef465b80ae6f3310a4a79ac6f9fa9",
+  "source": "Fig. 5A shared denoised input and vector_first_denoised_01/face_review.png",
+  "material_faces": {
+    "1": [13],
+    "2": [9, 11, 14],
+    "3": [15],
+    "4": [20],
+    "5": [31],
+    "6": [25],
+    "7": [35, 36, 37, 38, 39, 41, 58, 59],
+    "8": [53, 55]
+  },
+  "review_notes": "The slate lens has one main face and a grey strip at its upper margin. The bottom material largely merged into a single face. The softened top wedge outline, dark traced contacts and frame remain unassigned for nearest-material fill."
+}
