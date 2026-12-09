@@ -1,0 +1,59 @@
+{
+  "clean_sha": "65fbf75ac06ef475fb8702306284e381239bbfdfa833ce236eb0c19123d2d253",
+  "repair_sha": "a451bac6b8680020825dfd654a76a825a9ef8a302d2d85e60ae1b7766a359682",
+  "source": "../../independent_01/source/source.json",
+  "color_axis": {
+    "mode": "source_colorbar",
+    "source_manifest": "source.json",
+    "source_sha256": "72d024766f1927e0b63cfdbcbaf2b578ce886ec0fd54869dc07a4a13a58e30b0",
+    "strip_sha256": "89b2a5489b5ab0a53c3e6365ee754970e51027fc666c77b9371bd9592ec92793",
+    "calibration": {
+      "quantity": "Vp",
+      "units": "km/s",
+      "ticks_source_y": [
+        1126,
+        1040,
+        955,
+        869,
+        784,
+        698
+      ],
+      "ticks_strip_x": [
+        40,
+        126,
+        211,
+        297,
+        382,
+        468
+      ],
+      "tick_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "vp_km_s_at_t_0_and_1": [
+        1.5307360727170503,
+        6.989973293351451
+      ]
+    },
+    "projection": "Nearest CIE76 on vertically median RGB, edge-clamped 6 px, horizontal median 9 px. Median column of exact closest ties.",
+    "ambiguity": "Span in normalized positions within 1 delta-E76 of the best match. Diagnostic colour tolerance, not a velocity confidence interval.",
+    "panels": {
+      "uge6b": {
+        "unrepaired_pixels": 158774,
+        "repaired_pixels": 5236,
+        "unrepaired_delta_e76_p50_p95": [
+          1.2108155085229217,
+          17.971545056297394
+        ],
+        "unrepaired_ambiguity_span_p50_p95": [
+          0.012847965738758016,
+          0.025695931477516087
+        ]
+      }
+    }
+  }
+}

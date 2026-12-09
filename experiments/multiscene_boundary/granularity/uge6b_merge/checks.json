@@ -1,0 +1,72 @@
+{
+  "box": [
+    445,
+    68,
+    710,
+    123
+  ],
+  "lock_x_from": 490,
+  "base_tiny": 106,
+  "new_footprints": 83,
+  "new_joined_nontiny": 1,
+  "old_tiny_replaced": 3,
+  "changed": 10,
+  "outside_labels": 0,
+  "outside_edges": 0,
+  "outside_rgb": 0,
+  "locked_edge_changes": 0,
+  "before": {
+    "components": 276,
+    "tiny": 186,
+    "roi_error": 26.54629780377213,
+    "whole_error": 15.648833809744776
+  },
+  "after": {
+    "components": 272,
+    "tiny": 182,
+    "roi_error": 26.54677672286404,
+    "whole_error": 15.648879310336424
+  },
+  "merges": [
+    {
+      "id": 187,
+      "seed": [
+        456,
+        80
+      ],
+      "size": 5,
+      "before": 48,
+      "after": 49
+    },
+    {
+      "id": 188,
+      "seed": [
+        473,
+        80
+      ],
+      "size": 2,
+      "before": 48,
+      "after": 49
+    },
+    {
+      "id": 191,
+      "seed": [
+        486,
+        80
+      ],
+      "size": 1,
+      "before": 49,
+      "after": 48
+    },
+    {
+      "id": 196,
+      "seed": [
+        454,
+        81
+      ],
+      "size": 2,
+      "before": 48,
+      "after": 49
+    }
+  ]
+}

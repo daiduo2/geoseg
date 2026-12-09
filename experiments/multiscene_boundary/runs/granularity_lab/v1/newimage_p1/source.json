@@ -1,0 +1,11 @@
+{
+  "lineage": "experiments/multiscene_boundary/runs/denoised_02/inputs/newimage_p1/lineage.json",
+  "clean_sha": "bed84b12a31e8158977862f5ccb2ba23f041710d2062fb12150c9a672fdd5136",
+  "repair_sha": "a194b5bb328cd54fc821807cc8fc880b8a74ba795a45d29f6b917c493850eec0",
+  "original_crop": [
+    7,
+    9,
+    682,
+    183
+  ]
+}

@@ -14,6 +14,44 @@
 
 ## 连续剖面的颜色信息复核（12 月 9 日）
 
+<a id="uge6b-merge"></a>
+
+### 图 6b 第二轮 · 锁住右肩后合并短碎面
+
+在 [MVP 首页](../../deliverables/geoseg_mvp_20261209/index.html) 打开 Lord Howe Rise，切换第一轮和第二轮即可看两版整图。[纯色、实际边界与固定 0–48 残差](granularity/uge6b_merge/comparison.png) · [逐块去向](granularity/uge6b_merge/lineage.json) · [冻结核查](granularity/uge6b_merge/checks.json)。
+
+从第一轮接受版的残差定位右肩，再按候选像素对照降噪图。面积小于 16 像素的四连通块由 106 增至 186，其中 103 个保持原足迹，3 个旧足迹被取代，新出现 83 个。右肩许多小块沿同一条斜向黄绿带依次排开；在整图尺度上可连贯辨认。[逐块底图对照 1](granularity/uge6b_merge/review_1.png) · [对照 2](granularity/uge6b_merge/review_2.png) · [对照 3](granularity/uge6b_merge/review_3.png)。每对小图左边是降噪图，右边的品红色标出该块。
+
+保留上一轮选框 [445,68,710,123)，冻结 x ≥ 490 的峰顶和下倾段及全部 16 档分界。西侧入口四处碎面在底图呈连续过渡，未见各自独立闭合的颜色轮廓。按审阅足迹调用先前 ph01 用过的四邻域多数邻居合并，只允许同一 16 档父色带内相邻的子档接收像素。4 个选中块共 10 像素。其中一个并入 28 像素的块，另三个与相邻小块归并成 4 和 8 像素的块。
+
+| 整图 / 框内核查 | 合并前 | 合并后 |
+| --- | ---: | ---: |
+| 全图四连通块 / 小块 | 276 / 186 | 272 / 182 |
+| 相对 16 档基线净增的小块 | 80 | 76 |
+| 框内可观测区平均 RGB 距离 | 26.5463 | 26.5468 |
+
+710 × 231 原尺寸复看，双峰顶、峰间凹口和向右下倾的长带维持原形。框外标签、纯色 RGB 与实际边界变动均为 0。这个样本中按面积继续删会触及可追踪的斜带，保留其余待定碎面。[合并复跑](granularity/uge6b_merge/merge.py) · [工作台会话](granularity/uge6b_merge/session2.json)。
+
+<a id="uge6b"></a>
+
+### 独立来源首测 · Lord Howe Rise 的 P 波速度剖面
+
+[MVP 首页](../../deliverables/geoseg_mvp_20261209/index.html) 有直达该剖面的入口。[全图前后对照](runs/granularity_lab/independent_01/comparison.png) · [原剖面与色标](runs/granularity_lab/independent_01/source/panel_with_scale.png) · [降噪底图](runs/granularity_lab/v1/uge6b/input.png) · [冻结及残差复算](runs/granularity_lab/independent_01/checks.json) · [可载入会话](runs/granularity_lab/independent_01/session1.json)。
+
+从已有文献包选取 Uge 等（2025）第 9 页图 6b 的最终 FWI 速度模型。测区为 Lord Howe Rise，原图有独立的纵向 Vp 色标，标注刻度 2–7 km/s。此前 P0–P2 来自 Zhao 等同一幅图的三个 Vs 面板。本次从原 PDF 提取 JPEG，只截取 b 面板及其色条，旋转色条后沿用 CIE76 投影和 5 像素中值分档。[原论文](https://doi.org/10.1029/2025JB032388) · [输入哈希、裁切范围和刻度坐标](runs/granularity_lab/independent_01/source/source.json) · [实验入口](granularity/independent_input.py)。
+
+工作尺寸 710 × 231。复用项目的标注吸收、5 像素行中值和自适应模糊，按原图位置识别速度数字、面板字母和海底台站标记。首遍遮罩盖住了部分真实等值线，收紧到印字与台站后重新生成全部候选。台站排还留有淡圆影，修补区及其三像素邻域从可观测残差统计中排除。[修补掩膜](runs/granularity_lab/v1/uge6b/repair_mask.png)。
+
+审阅从 16 档的同色标残差开始。上部两端亮斑多，右侧双峰向右缘下倾的黄绿带在底图可追踪。先框右端 [575,35,710,117)，跨框父色块被冻结，长带变化很小。整段浅部 [0,32,710,153) 的 32 档候选恢复了较多过渡，但小于 16 像素的碎块从 106 增至 604，因此放弃。收窄到右侧黄绿带 [445,68,710,123)，保留沿肩部下倾的两层色调，接受这一轮的颜色重建。中央文字修补处未用于判定地层。[整段候选的实际边界](runs/granularity_lab/independent_01/candidates/shelf_edges.png)。
+
+| 验收项 | 16 档基线 | 右侧局部 32 档 |
+| --- | ---: | ---: |
+| 框内可观测区平均 RGB 距离 | 28.00 | 26.55 |
+| 整图可观测区平均 RGB 距离 | 15.79 | 15.65 |
+| 全图连通块 / 小于 16 像素的块 | 188 / 106 | 276 / 186 |
+
+本轮 2,377 个像素变档。独立回放验证，框外标签、纯色 RGB 和边界图逐像素一致，全部原 16 档分界保留。原尺寸对照中左侧槽形、深部红色体和右肩峰形保住了；框内新增的短圈影响边界可读性。结果支持这一个独立来源的局部颜色细化，尚不足以接受新增的每一条材料边界。
+
 [三图交互对照](../../deliverables/geoseg_mvp_20261209/continuous.html) · [复跑入口](granularity/continuous_review.py) · [逐图标签、冻结掩膜与审阅记录](runs/granularity_lab/continuous_review)
 
 MVP 的实际导出网格在 P0 为 3 档、P1 和 P2 为 4 档，原网页下方的 4–32 档按钮只改变半透明颜色预览。此次以实际网格及原代表色重建 MVP，核对三张底图与粒度实验输入逐像素相同。先看整幅残差，再核对底图、纯色重建及像素分区边。P0 关注上部舌形、下部蓝带和中央斑块，P1 关注两团蓝色间的鞍部，P2 关注左下弯顶和中央蓝带右端。原残差中的大部分亮带在细分后缩小，补绘位置的细碎内圈仍需单独看。

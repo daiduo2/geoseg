@@ -2,6 +2,8 @@
 
 | 目录 | 内容 |
 | --- | --- |
+| [图 6b 右肩长带与碎片合回](multiscene_boundary/README.md#uge6b-merge) | 逐个追踪 83 个新小块。框内合回 4 个，核对双峰、下倾长带和框外冻结。 |
+| [独立论文的连续剖面复核](multiscene_boundary/README.md#uge6b) | Uge 等图 6b。沿用同一工作台，核对原图 Vp 色标、右侧过渡带、浅部碎片及框外冻结。 |
 | [组会 MVP：八图边界复核](multiscene_boundary/README.md#meeting-mvp) | 统一拟合、共享接点、色标分档、人工补点复算与材料面导出。含可直接打开的离线演示及更新后的组会 PPT。 |
 | [multiscene_boundary](multiscene_boundary/README.md) | 八图降噪基线对照，含 Fig. 5A v6、ph01 降噪后矢量化、逐图来源和人工补点。 |
 | [边界修正三组对照](multiscene_boundary/README.md#routing-trial) | 固定重定位、独立审阅选法、自主视觉选法。整图留出并逐窗比较修后盲审、像素误差和薄尖截面。 |

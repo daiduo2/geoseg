@@ -4,9 +4,10 @@
 *{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:24px;color:#172f42;background:#fafbf9;font:16px/1.6 "Microsoft YaHei",sans-serif}h1{margin:0;font-size:30px}h2{font-size:20px}button,select,a{font:inherit}button,select{padding:.3em .6em}button[aria-pressed=true]{background:#174e63;color:white}nav,.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}a{color:#146277;margin-right:16px}#board{background:#eff2f2;width:100%;display:flex;justify-content:center;padding:8px}#view{max-width:100%;height:auto;max-height:590px;display:block;touch-action:manipulation}small{color:#486073}li{margin:.2em}#detail{max-width:100%;max-height:480px;object-fit:contain}code{overflow-wrap:anywhere}summary{cursor:pointer}#status{color:#923d16}
 </style>
 <h1>地质解释图的边界复核</h1>
+<p id="independent" hidden><a href="p1_rounds.html?panel=uge6b">独立来源复核 · Lord Howe Rise 色带细化与短圈合回</a></p>
 <p>先在残差图上找疑点，再看降噪底图。底图上能一路追过去的色带应当连通；两条近邻边之间要能辨出独立的一层。</p>
 <label>示例 <select id="caseSel"></select></label> <small id="counts"></small>
-<p id="continuous" data-reviewed="yes" hidden></p><nav id="views"></nav><small id="hint"></small>
+<p id="continuous" data-reviewed="yes" hidden></p><p id="rounds" data-available="suite" hidden><a href="p1_rounds.html">打开局部分档工作台 · 查看两轮结果或继续圈选</a></p><nav id="views"></nav><small id="hint"></small>
 <div id="board"><svg id="view" xmlns="http://www.w3.org/2000/svg"><image id="back"/><g id="pins"></g></svg></div>
 <p id="status" role="status"></p><div class="tools" id="pinTools" hidden><button id="undo">撤销末点</button><button id="save">下载控制点 JSON</button></div>
 <details><summary>如何选点和重新拟合</summary><p>找到被磨圆的真实折返，沿同一接触线选取折返前后的格点。遮挡区先记录为待判。进入“选控制点”，点击可见的内部开放边线；端点与共享接点固定。切换示例仍保留本次页面内的选点。下载后在 GeoSeg 仓库运行下方命令，新目录含复算后的 SVG、标签、残差和审阅页。</p><code id="cmd"></code></details>
@@ -38,5 +39,8 @@ el('cmd').textContent='uv run --locked python -B experiments/multiscene_boundary
 el('files').replaceChildren();for(let [f,n] of [['materials.svg','本次曲线材料面 SVG'],['labels.npz','材料网格'],['record.json','输入来源与复核记录']])link(el('files'),key+'/'+f,n);
 let audit=el('continuous');audit.replaceChildren();audit.hidden=!d.bins||audit.dataset.reviewed!=='yes';if(!audit.hidden){link(audit,'continuous.html#'+key.slice(-2),'连续剖面细分复核 · 对照实际分区边与纯色重建');audit.append('此页共享边界与选点使用旧 '+(key.endsWith('p0')?3:4)+' 档。')}let extra=el('extra');extra.replaceChildren();if(key==='ph01_page8_panel3'){let h=document.createElement('h2');h.textContent='ph01 已审阅的补点与材料归属修正';extra.append(h);for(let [f,n] of [['corners.png','锁角前后'],['windows.png','残差与真薄层对照'],['whole.png','整图修正过程'],['merge_candidate.svg','最终材料面 SVG'],['merge_candidate.npz','最终材料网格']])link(extra,key+'/'+f,n)}
 if(d.bins){let h=document.createElement('h2');h.textContent='同一色标的分档预览（半透明填色）';extra.append(h);for(let k of [4,8,16,32]){let b=document.createElement('button');b.textContent=k+' 档 · '+d.bins[k]+' 块';b.onclick=()=>el('detail').src=key+'/bins'+k+'.png';extra.append(b)}let im=document.createElement('img');im.id='detail';im.alt='分档后的边界叠图';im.src=key+'/bins8.png';extra.append(document.createElement('br'),im)}
+const rounds=el('rounds'),suite=rounds.dataset.available==='suite';
+rounds.hidden=!(suite&&d.bins||rounds.dataset.available==='p1'&&key==='newimage_p1');
+if(!rounds.hidden)rounds.querySelector('a').href='p1_rounds.html?panel='+key.slice(-2);
 show('residual.png')}sel.onchange=change;change();
 </script></html>

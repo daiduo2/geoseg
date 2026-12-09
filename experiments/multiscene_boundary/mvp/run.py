@@ -3,6 +3,7 @@
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -208,6 +209,31 @@ def main():
             shutil.copy2(review, active / "continuous.html")
         else:
             page = page.replace('data-reviewed="yes"', 'data-reviewed="no"')
+        console = SUITE / "runs/granularity_lab/rounds_transfer_01/index.html"
+        independent = SUITE / "runs/granularity_lab/independent_01/index.html"
+        if any(case.startswith("newimage_") for case in ids) and independent.is_file():
+            console = independent
+            page = page.replace('id="independent" hidden', 'id="independent"')
+        legacy = SUITE / "runs/granularity_lab/p1_rounds_01/index.html"
+        review_sessions = [
+            SUITE / "runs/granularity_lab/p1_rounds_01/session2.json",
+            SUITE / "runs/granularity_lab/rounds_transfer_01/p0/session2.json",
+            SUITE / "runs/granularity_lab/rounds_transfer_01/p2/session2.json",
+            SUITE / "granularity/uge6b_merge/session2.json",
+        ]
+        if any(case.startswith("newimage_") for case in ids) and all(path.is_file() for path in review_sessions):
+            subprocess.run(
+                [sys.executable, str(SUITE / "granularity/build_rounds.py"), "--out", str(active / "p1_rounds.html"),
+                 *[arg for path in review_sessions for arg in ("--session", str(path))]], check=True
+            )
+            page = page.replace('id="independent" hidden', 'id="independent"')
+        elif any(case.startswith("newimage_") for case in ids) and console.is_file():
+            shutil.copy2(console, active / "p1_rounds.html")
+        elif "newimage_p1" in ids and legacy.is_file():
+            shutil.copy2(legacy, active / "p1_rounds.html")
+            page = page.replace('data-available="suite"', 'data-available="p1"')
+        else:
+            page = page.replace('data-available="suite"', 'data-available="no"')
         (active / "index.html").write_text(page, encoding="utf8")
         if args.out.exists():
             args.out.rmdir()  # Verified empty above; rmdir also refuses concurrent contents.

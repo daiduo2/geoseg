@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连续剖面 · 局部分档复审</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;max-width:1760px;padding:0 20px;color:#183944;background:#fafbf9;font:16px/1.55 system-ui,sans-serif}h1{font-size:27px;margin:0}h2{font-size:17px;margin:8px 0 5px}p{margin:8px 0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}canvas{display:block;width:100%;max-width:var(--native-width,675px);height:auto}#source{cursor:crosshair;touch-action:none}fieldset{margin:13px 0;border:1px solid #bdcfcd}button,input,select{font:inherit}button,select{padding:3px 8px}button:enabled{cursor:pointer}button.primary{background:#125762;color:white;border:1px solid #125762}nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}small{color:#476269}#note{width:min(42em,100%)}#msg{color:#784317;min-height:1.5em}a{color:#126171}table{border-collapse:collapse;margin:12px 0}th,td{text-align:left;border-bottom:1px solid #d4e1dd;padding:5px 14px 5px 0}@media(max-width:800px){section{grid-template-columns:1fr}}
+</style>
+<h1 id="heading">连续剖面 · 局部分档复审</h1>
+<details id="ugeSource" hidden><summary>核对原图和 P 波速度色标</summary><p>Uge 等（2025），图 6b，Lord Howe Rise 海洋广角地震全波形反演。右侧色标的标注刻度为 2–7 km/s。<a href="https://doi.org/10.1029/2025JB032388">论文来源</a></p><img style="max-width:100%;height:auto" alt="图 6b 原剖面、距离轴、深度轴及 P 波速度色标" src="data:image/png;base64,/*UGE_SOURCE*/"></details>
+<p>在降噪图上拖框或输入坐标，选择目标档位并生成候选。接受后，下一轮从这份标签继续。跨过框沿的父色块保持冻结，以免留下矩形接缝。</p>
+<nav><label>剖面 <select id="panelSel"><option value="p0">P0</option><option value="p1">P1</option><option value="p2">P2</option></select></label><label>查看版本 <select id="history"></select></label><button id="save">下载已接受会话与标签</button><label>载入会话 <input type="file" id="load" accept=".json"></label><a id="newRun" href="?start=16" target="_blank" rel="noopener">从 16 档另开一轮</a></nav>
+<fieldset><legend>本轮操作</legend><div class="actions"><label>选区 x₀,y₀,x₁,y₁ <input id="box" size="19" placeholder="左,上,右,下"></label><label>目标 <select id="level"><option>4</option><option>8</option><option>16</option><option selected>32</option><option>64</option></select> 档</label><button id="propose" class="primary">生成候选</button><button id="drop">放弃候选</button></div>
+<p><label>复审意见 <input id="note" placeholder="记录颜色、形状和需要保留的边"></label> <button id="accept" class="primary">接受并进入下一轮</button></p><small>右、下坐标不含端点。接受前可切换版本比较；更改选区或档位后需要重新生成候选。离开前可下载会话。</small></fieldset>
+<p id="msg" role="status"></p>
+<section><div><h2>降噪底图与本轮选区</h2><canvas id="source"></canvas></div><div><h2>纯色重建</h2><canvas id="solid"></canvas></div><div><h2>实际标签边界</h2><canvas id="edges"></canvas></div><div><h2>同色标残差</h2><canvas id="residual"></canvas><small>RGB 欧氏距离 · 黑 0 → 红 24 → 黄 48 及以上</small></div></section>
+<p id="metrics"></p><p id="review"></p>
+<script>
+'use strict';
+const panels=/*PANELS*/, demos=/*SESSIONS*/, $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+if(panels.uge6b)$('panelSel').add(new Option('Lord Howe Rise · 图 6b','uge6b'));
+const savedViews=new Map();
+function activate(key){
+const panel=panels[key], demo=demos[key];
+$('ugeSource').hidden=key!=='uge6b';
+$('heading').textContent=key==='uge6b'?'Lord Howe Rise · Uge 等图 6b · P 波速度局部分档复审':key.toUpperCase()+' · 局部分档复审';
+$('newRun').href='?panel='+key+'&start=16';
+$('panelSel').value=key;
+$('panelSel').onchange=e=>{
+  savedViews.set(key,{accepted,candidate,index:$('history').value,box:$('box').value,level:$('level').value,note:$('note').value});
+  activate(e.target.value);
+};
+document.documentElement.style.setProperty('--native-width',panel.width+'px');
+const levels=[4,8,16,32,64], W=panel.width,H=panel.height,N=W*H;
+const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function pack(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+const rgb=unpack(panel.rgb),fine=unpack(panel.finest),pal=unpack(panel.palette),obs=unpack(panel.observed);
+const resolution=code=>2**Math.floor(Math.log2(code));
+const band=(i,k)=>k+Math.floor(fine[i]*k/64);
+function regions(codes){
+  const ids=new Int32Array(N),queue=new Int32Array(N),boxes=[[0,0,0,0,0]];
+  for(let seed=0;seed<N;seed++){
+    if(ids[seed])continue;
+    const id=boxes.length,code=codes[seed];let head=0,tail=1,l=W,t=H,r=0,b=0;
+    queue[0]=seed;ids[seed]=id;
+    function add(j){if(!ids[j]&&codes[j]===code){ids[j]=id;queue[tail++]=j}}
+    while(head<tail){
+      const i=queue[head++],x=i%W,y=Math.floor(i/W);
+      l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1);
+      if(x>0)add(i-1);if(x+1<W)add(i+1);if(y>0)add(i-W);if(y+1<H)add(i+W);
+    }
+    boxes.push([l,t,r,b,tail]);
+  }
+  return {ids,boxes};
+}
+const grids=new Map(levels.map(k=>[k,regions(Uint8Array.from(fine,(_,i)=>band(i,k)))]));
+const inside=(a,b)=>a[0]>=b[0]&&a[1]>=b[1]&&a[2]<=b[2]&&a[3]<=b[3];
+function propose(parent,box,k){
+  if(!levels.includes(k)||box.length!==4||!box.every(Number.isInteger)||!inside(box,[0,0,W,H])||box[0]>=box[2]||box[1]>=box[3])throw Error('请选择有效档位和图内非空选区。');
+  const codes=parent.slice();let moved=0;
+  for(let y=box[1];y<box[3];y++)for(let x=box[0];x<box[2];x++){
+    const i=y*W+x,old=resolution(parent[i]);if(old===k)continue;
+    const g=grids.get(Math.min(old,k));
+    if(inside(g.boxes[g.ids[i]],box)){codes[i]=band(i,k);moved++}
+  }
+  if(!moved)throw Error('没有可变档的完整父色块。可扩大选区或更换档位。');
+  return {codes,box:box.slice(),level:k,moved,note:''};
+}
+const initial=()=>({codes:Uint8Array.from(fine,(_,i)=>band(i,16)),box:null,level:16,moved:0,note:'全图 16 档降噪基线。'});
+let accepted=[initial()],candidate=null,drag=null,shown=null;
+function pixels(canvas,data){
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(W,H);
+  for(let i=0;i<N;i++){im.data[4*i]=data[3*i];im.data[4*i+1]=data[3*i+1];im.data[4*i+2]=data[3*i+2];im.data[4*i+3]=255}
+  ctx.putImageData(im,0,0);
+}
+for(const id of ['source','edges','solid','residual']){$(id).width=W;$(id).height=H}
+function outline(b){
+  pixels($('source'),rgb);if(!b)return;
+  const ctx=$('source').getContext('2d');ctx.lineWidth=1;ctx.strokeStyle='#683b0f';ctx.strokeRect(b[0]+.5,b[1]+.5,b[2]-b[0]-1,b[3]-b[1]-1);
+  ctx.setLineDash([4,3]);ctx.strokeStyle='#ffdf58';ctx.strokeRect(b[0]+.5,b[1]+.5,b[2]-b[0]-1,b[3]-b[1]-1);ctx.setLineDash([]);
+}
+function display(){
+  const index=$('history').value,entry=index==='candidate'?candidate:accepted[Number(index)];
+  shown=entry;outline(entry.box);
+  const parent=index==='candidate'?accepted.at(-1):accepted[Math.max(0,Number(index)-1)];
+  const solid=new Uint8Array(3*N),edges=rgb.slice(),heat=new Uint8Array(3*N);
+  let sum=0,count=0,changed=0,outside=0;
+  for(let i=0;i<N;i++){
+    const code=entry.codes[i],p=3*i,q=3*code;solid.set(pal.subarray(q,q+3),p);
+    const error=Math.hypot(rgb[p]-pal[q],rgb[p+1]-pal[q+1],rgb[p+2]-pal[q+2]);
+    if(obs[i]){sum+=error;count++}
+    const v=Math.min(1,error/48);heat[p]=255*Math.min(1,2*v);heat[p+1]=255*Math.max(0,2*v-1);
+    if((i%W&&entry.codes[i-1]!==code)||(i>=W&&entry.codes[i-W]!==code))edges.set([45,34,58],p);
+    if(code!==parent.codes[i]){changed++;const x=i%W,y=Math.floor(i/W);if(!entry.box||!inside([x,y,x+1,y+1],entry.box))outside++}
+  }
+  pixels($('solid'),solid);pixels($('edges'),edges);pixels($('residual'),heat);
+  const parts=regions(entry.codes).boxes.slice(1);
+  $('metrics').textContent='整图 '+parts.length+' 个连通块，其中小于 16 像素的有 '+parts.filter(p=>p[4]<16).length+' 个。可观测区平均颜色误差 '+(sum/count).toFixed(2)+'。本轮修改 '+changed+' 像素，框外变动 '+outside+' 像素。';
+  $('review').textContent=entry.note;$('accept').disabled=!candidate||index!=='candidate';$('drop').disabled=!candidate;
+  $('propose').disabled=index!=='candidate'&&Number(index)!==accepted.length-1;
+}
+function history(index){
+  $('history').replaceChildren(...accepted.map((e,i)=>new Option(i?'第 '+i+' 轮 · '+(e.kind==='merge'?'短圈合回':'已接受'):'基线 · 16 档',String(i))));
+  if(candidate)$('history').add(new Option('本轮候选 · 待复审','candidate'));
+  $('history').value=String(index);display();
+}
+function invalidate(){
+  if(candidate){candidate=null;history(accepted.length-1)}
+  $('msg').textContent='';
+}
+$('history').onchange=display;$('box').oninput=invalidate;$('level').onchange=invalidate;
+function xy(e){const b=$('source').getBoundingClientRect();return [Math.max(0,Math.min(W-1,Math.floor((e.clientX-b.left)*W/b.width))),Math.max(0,Math.min(H-1,Math.floor((e.clientY-b.top)*H/b.height)))]}
+function boxTo(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0])+1,Math.max(a[1],b[1])+1]}
+$('source').onpointerdown=e=>{invalidate();drag=xy(e);$('source').setPointerCapture(e.pointerId)};
+$('source').onpointermove=e=>{if(drag)outline(boxTo(drag,xy(e)))};
+$('source').onpointerup=e=>{if(!drag)return;const box=boxTo(drag,xy(e));drag=null;$('box').value=box.join(',');outline(box)};
+$('source').onpointercancel=()=>{drag=null;display()};
+$('propose').onclick=()=>{try{const s=$('box').value.trim();if(!/^\d+([ ,，]+\d+){3}$/.test(s))throw Error('请输入四个非负整数坐标。');candidate=propose(accepted.at(-1).codes,s.split(/[ ,，]+/).map(Number),Number($('level').value));history('candidate');$('msg').textContent='候选已生成，请对照降噪底图和上个版本。'}catch(e){$('msg').textContent=e.message}};
+$('drop').onclick=()=>{candidate=null;history(accepted.length-1);$('msg').textContent='已放弃候选，当前仍为上轮接受版。'};
+$('accept').onclick=()=>{if(!candidate||shown!==candidate)return;candidate.note=$('note').value.trim();if(!candidate.note){$('msg').textContent='请先写下复审意见。';return}accepted.push(candidate);candidate=null;$('note').value='';history(accepted.length-1);$('msg').textContent='已接受。下一轮将从此版本计算。'};
+function session(){
+  return {format:1,dataset:panel.id,panel:panel.panel,width:W,height:H,encoding:'uint8 row-major; code = level + zero-based bin',palette:panel.palette,rounds:accepted.slice(1).map((e,i)=>({parent:i,box:e.box,level:e.level,note:e.note,codes:pack(e.codes),...(e.kind==='merge'?{kind:e.kind,merges:e.merges,lockFromX:e.lockFromX}:{})}))};
+}
+function replayMerge(parent,step){
+  const {box,level,merges,lockFromX}=step;
+  if(!Array.isArray(box)||box.length!==4||!box.every(Number.isInteger)||!inside(box,[0,0,W,H])||!Array.isArray(merges)||!Number.isInteger(lockFromX)||lockFromX>box[2]||lockFromX<=box[0])throw Error('碎片合并范围无效。');
+  const codes=parent.slice(), faces=regions(parent), seen=new Set();
+  let moved=0;
+  for(const edit of merges){
+    const [sx,sy]=edit.seed;
+    if(!Number.isInteger(sx)||!Number.isInteger(sy)||sx<0||sy<0||sx>=W||sy>=H)throw Error('碎片坐标无效。');
+    const id=faces.ids[sy*W+sx], bounds=faces.boxes[id];
+    if(seen.has(id)||!inside(bounds,box)||bounds[2]>lockFromX||bounds[4]!==edit.size||edit.size>=16||resolution(edit.before)!==level||resolution(edit.after)!==level||Math.floor(edit.before/2)!==Math.floor(edit.after/2))throw Error('碎片与冻结范围或父色带不符。');
+    seen.add(id);
+    const pixels=[],neighbors=new Set();
+    for(let y=bounds[1];y<bounds[3];y++)for(let x=bounds[0];x<bounds[2];x++){
+      const i=y*W+x;if(faces.ids[i]!==id)continue;
+      if(codes[i]!==edit.before)throw Error('碎片起点标签不符。');
+      pixels.push(i);
+      for(const [nx,ny] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+        if(nx<box[0]||ny<box[1]||nx>=box[2]||ny>=box[3])continue;
+        const j=ny*W+nx;
+        if(faces.ids[j]!==id&&Math.floor(codes[j]/2)===Math.floor(edit.before/2))neighbors.add(j);
+      }
+    }
+    const counts=new Map();
+    for(const j of neighbors)counts.set(codes[j],(counts.get(codes[j])||0)+1);
+    const target=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a-b)[0];
+    if(target!==edit.after)throw Error('复算的相邻色带与合并记录不符。');
+    for(const i of pixels)codes[i]=target;
+    moved+=pixels.length;
+  }
+  return {kind:'merge',codes,level,box,lockFromX,merges,moved};
+}
+function restore(log){
+  if(log?.format!==1||log.dataset!==panel.id||!Array.isArray(log.rounds))throw Error('会话版本、底图或色标不匹配。');
+  const states=[initial()];
+  for(const step of log.rounds){
+    if(step.parent!==states.length-1||typeof step.note!=='string'||!step.note.trim())throw Error('轮次或复审记录不完整。');
+    const next=step.kind==='merge'?replayMerge(states.at(-1).codes,step):propose(states.at(-1).codes,step.box,step.level);
+    if(pack(next.codes)!==step.codes)throw Error('回放标签与保存版本不一致。');
+    next.note=step.note;states.push(next);
+  }
+  accepted=states;candidate=null;history(accepted.length-1);
+}
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(session())],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=key+'_rounds.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+$('load').onchange=async e=>{try{const f=e.target.files[0];if(f){const log=JSON.parse(await f.text());if($('panelSel').value!==key)return;restore(log);$('msg').textContent='已核对各轮标签并恢复会话。'}}catch(err){$('msg').textContent='无法载入：'+err.message}finally{$('load').value=''}};
+const saved=savedViews.get(key);
+$('box').value=saved?.box??'';$('note').value=saved?.note??'';$('level').value=saved?.level??'32';$('msg').textContent='';
+if(saved){accepted=saved.accepted;candidate=saved.candidate;history(saved.index)}
+else if(demo&&params.get('start')!=='16')restore(demo);else history(0);
+}
+activate(Object.hasOwn(panels,params.get('panel'))?params.get('panel'):'p1');
+</script></html>

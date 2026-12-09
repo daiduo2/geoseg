@@ -1,0 +1,50 @@
+{
+  "paper": "091_JGR-SE_2025_Imaging Continental Rifting Structures From Eastern Gondwana Breakup by Full-Waveform Inversion of Marine Wide-Angle Seismic Data.pdf",
+  "doi": "10.1029/2025JB032388",
+  "page": 9,
+  "figure": "6b",
+  "pdf_sha256": "2c2ec48e0db921a44be1a4355f991051fcde6236fc0d32bda689d0804eb0edb7",
+  "source_file_sha256": "72d024766f1927e0b63cfdbcbaf2b578ce886ec0fd54869dc07a4a13a58e30b0",
+  "panel_xyxy": [
+    148,
+    704,
+    1568,
+    1166
+  ],
+  "bar_xyxy": [
+    1626,
+    699,
+    1658,
+    1167
+  ],
+  "strip_file": "vp_strip.png",
+  "strip_file_sha256": "89b2a5489b5ab0a53c3e6365ee754970e51027fc666c77b9371bd9592ec92793",
+  "calibration": {
+    "quantity": "Vp",
+    "units": "km/s",
+    "ticks_source_y": [
+      1126,
+      1040,
+      955,
+      869,
+      784,
+      698
+    ],
+    "ticks_strip_x": [
+      40,
+      126,
+      211,
+      297,
+      382,
+      468
+    ],
+    "tick_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}

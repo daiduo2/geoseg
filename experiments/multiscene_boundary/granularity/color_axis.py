@@ -12,7 +12,7 @@ from skimage.color import rgb2lab
 
 
 def coordinates(
-    images: dict[str, np.ndarray], masks: dict[str, np.ndarray]
+    images: dict[str, np.ndarray], masks: dict[str, np.ndarray], source_path: Path | None = None
 ) -> tuple[dict[str, np.ndarray], dict]:
     """Return float32 HxW maps for same-figure RGB images (uint8 or float [0,1]).
 
@@ -21,7 +21,7 @@ def coordinates(
     """
     if images.keys() != masks.keys():
         raise ValueError("Supply one repair mask for each image with the same key")
-    source_path = Path(__file__).with_name("newimage_fig7_source.json")
+    source_path = source_path or Path(__file__).with_name("newimage_fig7_source.json")
     source = json.loads(source_path.read_text(encoding="utf-8"))
     strip = source_path.with_name(source["strip_file"])
     if sha256(strip.read_bytes()).hexdigest() != source["strip_file_sha256"]:
@@ -36,9 +36,13 @@ def coordinates(
     bar_lab = rgb2lab(colors / 255.0)
     t = np.linspace(0.0, 1.0, len(colors))
     calibration = source["calibration"].copy()
-    slope, intercept = np.polyfit(calibration["ticks_full_image_x"], calibration["tick_values"], 1)
-    x0 = source["crop_xyxy_half_open"][0]
-    calibration["vs_km_s_at_t_0_and_1"] = (slope * np.array([x0, x0 + len(t) - 1]) + intercept).tolist()
+    if "ticks_strip_x" in calibration:
+        ticks, x0 = calibration["ticks_strip_x"], 0
+    else:
+        ticks, x0 = calibration["ticks_full_image_x"], source["crop_xyxy_half_open"][0]
+    slope, intercept = np.polyfit(ticks, calibration["tick_values"], 1)
+    quantity = calibration.get("quantity", "vs").lower()
+    calibration[f"{quantity}_km_s_at_t_0_and_1"] = (slope * np.array([x0, x0 + len(t) - 1]) + intercept).tolist()
     metadata = {
         "mode": "source_colorbar",
         "source_manifest": source_path.name,

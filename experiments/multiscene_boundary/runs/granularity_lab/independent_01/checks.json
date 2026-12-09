@@ -1,0 +1,68 @@
+{
+  "first_xyxy": [
+    445,
+    68,
+    710,
+    123
+  ],
+  "second_xyxy": [
+    0,
+    0,
+    710,
+    38
+  ],
+  "unchanged_controls_xyxy": {
+    "western_trough": [
+      0,
+      70,
+      228,
+      155
+    ],
+    "deep_red": [
+      0,
+      154,
+      710,
+      231
+    ],
+    "obs_row": [
+      0,
+      29,
+      710,
+      45
+    ]
+  },
+  "rows": [
+    {
+      "round": 0,
+      "components": 188,
+      "tiny": 106,
+      "changed_rgb": 0,
+      "changed_codes": 0,
+      "outside_rgb": 0,
+      "outside_labels": 0,
+      "outside_edges": 0,
+      "observed_rgb": 15.78649947092221,
+      "block4_whole_rgb": 12.780415755134088,
+      "first_changed": 0,
+      "first_rgb": 27.995305630957724,
+      "second_components_visible": 1,
+      "second_changed": 0
+    },
+    {
+      "round": 1,
+      "components": 276,
+      "tiny": 186,
+      "changed_rgb": 2377,
+      "changed_codes": 2377,
+      "outside_rgb": 0,
+      "outside_labels": 0,
+      "outside_edges": 0,
+      "observed_rgb": 15.648833809744776,
+      "block4_whole_rgb": 12.72429304535588,
+      "first_changed": 2377,
+      "first_rgb": 26.54629780377213,
+      "second_components_visible": 1,
+      "second_changed": 0
+    }
+  ]
+}
